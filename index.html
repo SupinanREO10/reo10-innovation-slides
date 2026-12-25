@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>คานงัดที่ 5 : พื้นที่นวัตกรรม | สำนักงานศึกษาธิการภาค 10 (Cartoon Edition)</title>
+
+    <!-- Google Fonts: Mali (Comic Display), Prompt (Thai Body), Fredoka (Numbers/EN) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        comic: ['Mali', 'Prompt', 'sans-serif'],
+                        sans: ['Prompt', 'sans-serif'],
+                        num: ['Fredoka', 'Mali', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           4 VIBRANT CARTOON THEMES (NO BORING BLUE!)
+           ========================================================= */
+        :root, body[data-theme="sunny"] {
+            --bg-main: #FFF9E6;
+            --bg-dot: rgba(255, 89, 94, 0.14);
+            --card-bg: #FFFFFF;
+            --card-alt: #FFF3CC;
+            --ink: #1F1A24;
+            --text-main: #1F1A24;
+            --text-muted: #594F62;
+            --c1: #FF595E; /* Coral Red */
+            --c2: #FFCA3A; /* Sunshine Yellow */
+            --c3: #8AC926; /* Mint Green */
+            --c4: #6A4C93; /* Berry Purple */
+            --c5: #FF924C; /* Tangerine */
+            --header-bg: rgba(255, 249, 230, 0.92);
+            --cloud-color: #FFFFFF;
+            --sun-color: rgba(255, 202, 58, 0.18);
+        }
+
+        body[data-theme="candy"] {
+            --bg-main: #FFF0F6;
+            --bg-dot: rgba(255, 77, 141, 0.14);
+            --card-bg: #FFFFFF;
+            --card-alt: #FFE3EE;
+            --ink: #231942;
+            --text-main: #231942;
+            --text-muted: #5E548E;
+            --c1: #FF4D8D; /* Magenta */
+            --c2: #FF9F1C; /* Tangerine */
+            --c3: #2EC4B6; /* Mint */
+            --c4: #7B2CBF; /* Grape */
+            --c5: #FFBF69; /* Peach */
+            --header-bg: rgba(255, 240, 246, 0.92);
+            --cloud-color: #FFFFFF;
+            --sun-color: rgba(255, 159, 28, 0.16);
+        }
+
+        body[data-theme="matcha"] {
+            --bg-main: #F1FAF0;
+            --bg-dot: rgba(45, 147, 108, 0.14);
+            --card-bg: #FFFFFF;
+            --card-alt: #E2F5DF;
+            --ink: #1A2E22;
+            --text-main: #1A2E22;
+            --text-muted: #436450;
+            --c1: #2D936C; /* Emerald */
+            --c2: #F4D35E; /* Lemon */
+            --c3: #EE964B; /* Terracotta */
+            --c4: #3D5A80; /* Slate Accent */
+            --c5: #74C69D; /* Matcha */
+            --header-bg: rgba(241, 250, 240, 0.92);
+            --cloud-color: #FFFFFF;
+            --sun-color: rgba(244, 211, 94, 0.2);
+        }
+
+        body[data-theme="midnight"] {
+            --bg-main: #1D1538;
+            --bg-dot: rgba(255, 230, 0, 0.12);
+            --card-bg: #2A1F4D;
+            --card-alt: #382966;
+            --ink: #0B0719;
+            --text-main: #FFFDF7;
+            --text-muted: #D4C9F0;
+            --c1: #FF477E; /* Neon Coral */
+            --c2: #FFE600; /* Neon Yellow */
+            --c3: #00F5D4; /* Neon Mint */
+            --c4: #9B5DE5; /* Neon Purple */
+            --c5: #FF9F1C; /* Neon Orange */
+            --header-bg: rgba(29, 21, 56, 0.92);
+            --cloud-color: rgba(255, 255, 255, 0.08);
+            --sun-color: rgba(255, 230, 0, 0.08);
+        }
+
+        /* =========================================================
+           BASE & COMIC NEO-BRUTALIST STYLING
+           ========================================================= */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Prompt', sans-serif;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        h1, h2, h3, h4, .font-comic {
+            font-family: 'Mali', 'Prompt', sans-serif;
+        }
+
+        .font-num {
+            font-family: 'Fredoka', 'Mali', sans-serif;
+        }
+
+        /* Animated Halftone & Cartoon Sky Background */
+        .cartoon-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+            background-image: radial-gradient(var(--bg-dot) 2px, transparent 2px);
+            background-size: 22px 22px;
+        }
+
+        .sunburst {
+            position: absolute;
+            top: -35vmax;
+            right: -35vmax;
+            width: 90vmax;
+            height: 90vmax;
+            background: repeating-conic-gradient(
+                from 0deg,
+                var(--sun-color) 0deg 15deg,
+                transparent 15deg 30deg
+            );
+            animation: spinSlow 45s linear infinite;
+            border-radius: 50%;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cartoon-cloud {
+            position: absolute;
+            fill: var(--cloud-color);
+            stroke: var(--ink);
+            stroke-width: 3;
+            opacity: 0.75;
+            animation: driftCloud 32s linear infinite;
+        }
+
+        @keyframes driftCloud {
+            0% { transform: translateX(-180px); }
+            100% { transform: translateX(calc(100vw + 180px)); }
+        }
+
+        .twinkle-star {
+            position: absolute;
+            animation: twinkle 2.4s ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { transform: scale(0.75) rotate(-10deg); opacity: 0.5; }
+            100% { transform: scale(1.2) rotate(15deg); opacity: 1; }
+        }
+
+        /* Comic Card */
+        .comic-card {
+            background-color: var(--card-bg);
+            border: 3px solid var(--ink);
+            border-radius: 22px;
+            box-shadow: 6px 6px 0 var(--ink);
+            position: relative;
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background-color 0.35s ease;
+        }
+
+        .comic-card:hover {
+            transform: translate(-2px, -3px);
+            box-shadow: 8px 9px 0 var(--ink);
+        }
+
+        .comic-card-alt {
+            background-color: var(--card-alt);
+            border: 3px solid var(--ink);
+            border-radius: 22px;
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        /* Comic Gloss Highlight */
+        .comic-gloss::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 14px;
+            width: 34px;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.55);
+            pointer-events: none;
+        }
+
+        /* Comic Button */
+        .comic-btn {
+            border: 3px solid var(--ink);
+            border-radius: 16px;
+            box-shadow: 4px 4px 0 var(--ink);
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+            cursor: pointer;
+            font-family: 'Mali', 'Prompt', sans-serif;
+            font-weight: 700;
+        }
+
+        .comic-btn:hover {
+            transform: translate(-1px, -2px);
+            box-shadow: 5px 6px 0 var(--ink);
+        }
+
+        .comic-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        .comic-badge {
+            border: 2.5px solid var(--ink);
+            border-radius: 999px;
+            box-shadow: 3px 3px 0 var(--ink);
+            font-family: 'Mali', 'Prompt', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Candy Stripe Animated Progress Bar */
+        #autoplay-progress-bar {
+            height: 7px;
+            width: 0%;
+            background: repeating-linear-gradient(
+                -45deg,
+                var(--c1),
+                var(--c1) 12px,
+                var(--c2) 12px,
+                var(--c2) 24px
+            );
+            background-size: 34px 34px;
+            animation: candyMove 1s linear infinite;
+            border-right: 2px solid var(--ink);
+            transition: width 0.1s linear;
+        }
+
+        @keyframes candyMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 34px 0; }
+        }
+
+        /* =========================================================
+           SLIDE VIEWPORT & BOUNCY ELASTIC TRANSITIONS
+           ========================================================= */
+        .slides-viewport {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: calc(100dvh - 130px);
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9) translateY(30px);
+            transition: opacity 0.45s ease,
+                        transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        visibility 0.45s;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 1rem 1rem 5.5rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--c1) transparent;
+        }
+
+        @media (min-width: 1024px) {
+            .slide {
+                padding: 1.25rem 3rem 5rem;
+            }
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1) translateY(0);
+            z-index: 20;
+        }
+
+        /* Staggered Pop-In Items */
+        .slide .pop-item {
+            opacity: 0;
+            transform: scale(0.85) translateY(24px);
+            transition: opacity 0.45s ease,
+                        transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .slide.active .pop-item {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .slide.active .d1 { transition-delay: 0.06s; }
+        .slide.active .d2 { transition-delay: 0.13s; }
+        .slide.active .d3 { transition-delay: 0.20s; }
+        .slide.active .d4 { transition-delay: 0.27s; }
+        .slide.active .d5 { transition-delay: 0.34s; }
+        .slide.active .d6 { transition-delay: 0.41s; }
+
+        /* =========================================================
+           CARTOON MASCOT & SPEECH BUBBLE
+           ========================================================= */
+        .mascot-wrapper {
+            position: fixed;
+            bottom: 78px;
+            right: 14px;
+            z-index: 35;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .mascot-bubble {
+            pointer-events: auto;
+            max-width: 230px;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 3px solid var(--ink);
+            border-radius: 18px 18px 4px 18px;
+            box-shadow: 4px 4px 0 var(--ink);
+            padding: 8px 12px;
+            font-size: 12px;
+            line-height: 1.4;
+            font-family: 'Mali', 'Prompt', sans-serif;
+            font-weight: 600;
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+        }
+
+        @media (max-width: 640px) {
+            .mascot-bubble {
+                max-width: 175px;
+                font-size: 11px;
+                padding: 6px 10px;
+            }
+        }
+
+        .mascot-bot {
+            pointer-events: auto;
+            width: 72px;
+            height: 78px;
+            cursor: pointer;
+            animation: floatBot 2.8s ease-in-out infinite;
+            filter: drop-shadow(4px 4px 0 var(--ink));
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            flex-shrink: 0;
+        }
+
+        @media (max-width: 640px) {
+            .mascot-bot {
+                width: 58px;
+                height: 64px;
+            }
+        }
+
+        .mascot-bot:hover {
+            transform: scale(1.1) rotate(-4deg);
+        }
+
+        .mascot-bot.jump {
+            animation: jumpBot 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes floatBot {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+
+        @keyframes jumpBot {
+            0% { transform: translateY(0) scale(1, 1); }
+            25% { transform: translateY(4px) scale(1.15, 0.82); }
+            55% { transform: translateY(-32px) scale(0.9, 1.15) rotate(8deg); }
+            80% { transform: translateY(2px) scale(1.08, 0.92); }
+            100% { transform: translateY(0) scale(1, 1); }
+        }
+
+        @keyframes blinkEyes {
+            0%, 92%, 100% { transform: scaleY(1); }
+            96% { transform: scaleY(0.1); }
+        }
+        .bot-eye {
+            transform-origin: center;
+            animation: blinkEyes 3.5s infinite;
+        }
+
+        @keyframes wiggleAntenna {
+            0%, 100% { transform: rotate(-6deg); }
+            50% { transform: rotate(6deg); }
+        }
+        .bot-antenna {
+            transform-origin: 50px 24px;
+            animation: wiggleAntenna 1.8s ease-in-out infinite;
+        }
+
+        /* Floating Comic Pop Word ("ว้าว!", "POW!") */
+        .comic-pop-word {
+            position: fixed;
+            z-index: 60;
+            pointer-events: none;
+            font-family: 'Mali', 'Fredoka', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            color: var(--c2);
+            -webkit-text-stroke: 2px var(--ink);
+            text-shadow: 3px 3px 0 var(--ink);
+            animation: popWordUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes popWordUp {
+            0% { opacity: 0; transform: scale(0.3) translateY(0) rotate(-12deg); }
+            30% { opacity: 1; transform: scale(1.25) translateY(-35px) rotate(6deg); }
+            100% { opacity: 0; transform: scale(0.95) translateY(-90px) rotate(-4deg); }
+        }
+
+        /* Gear Spin Animation (Slide 4) */
+        .gear-spin {
+            animation: spinSlow 14s linear infinite;
+        }
+        .gear-spin-reverse {
+            animation: spinSlow 18s linear infinite reverse;
+        }
+
+        /* Active Timeline Station (Slide 9) */
+        .station-card {
+            cursor: pointer;
+        }
+        .station-card.active-station {
+            background-color: var(--c2) !important;
+            color: #1F1A24 !important;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 7px 8px 0 var(--ink);
+        }
+
+        /* Confetti Canvas */
+        #confetti-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 55;
+            pointer-events: none;
+        }
+
+        /* Theme Swatch Dot */
+        .theme-dot {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2.5px solid var(--ink);
+            cursor: pointer;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .theme-dot:hover {
+            transform: scale(1.2);
+        }
+        .theme-dot.active-theme {
+            transform: scale(1.22);
+            box-shadow: 0 0 0 2px var(--card-bg), 0 0 0 4.5px var(--ink);
+        }
+    </style>
+</head>
+<body data-theme="sunny" class="select-none">
+
+    <!-- Animated Cartoon Background -->
+    <div class="cartoon-bg">
+        <div class="sunburst"></div>
+
+        <!-- Floating Cartoon Clouds -->
+        <svg class="cartoon-cloud" style="top: 9%; width: 130px; animation-duration: 38s;" viewBox="0 0 140 70">
+            <path d="M25,55 Q10,55 10,42 Q10,30 23,28 Q28,10 48,12 Q65,4 80,18 Q98,14 106,30 Q125,30 125,44 Q125,55 110,55 Z"/>
+        </svg>
+        <svg class="cartoon-cloud" style="top: 68%; width: 105px; animation-duration: 46s; animation-delay: -18s;" viewBox="0 0 140 70">
+            <path d="M25,55 Q10,55 10,42 Q10,30 23,28 Q28,10 48,12 Q65,4 80,18 Q98,14 106,30 Q125,30 125,44 Q125,55 110,55 Z"/>
+        </svg>
+
+        <!-- Twinkling Comic Stars -->
+        <svg class="twinkle-star" style="top: 16%; left: 7%; width: 26px;" viewBox="0 0 30 30">
+            <polygon points="15,2 19,11 28,12 21,18 23,28 15,23 7,28 9,18 2,12 11,11" fill="var(--c2)" stroke="var(--ink)" stroke-width="2.5"/>
+        </svg>
+        <svg class="twinkle-star" style="bottom: 20%; left: 10%; width: 22px; animation-delay: -1s;" viewBox="0 0 30 30">
+            <polygon points="15,2 19,11 28,12 21,18 23,28 15,23 7,28 9,18 2,12 11,11" fill="var(--c1)" stroke="var(--ink)" stroke-width="2.5"/>
+        </svg>
+        <svg class="twinkle-star" style="top: 24%; right: 8%; width: 24px; animation-delay: -0.6s;" viewBox="0 0 30 30">
+            <polygon points="15,2 19,11 28,12 21,18 23,28 15,23 7,28 9,18 2,12 11,11" fill="var(--c3)" stroke="var(--ink)" stroke-width="2.5"/>
+        </svg>
+    </div>
+
+    <!-- Confetti & Starburst Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Candy-Stripe Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 z-50 h-[7px] bg-black/10 border-b-2 border-[var(--ink)]">
+        <div id="autoplay-progress-bar"></div>
+    </div>
+
+    <!-- Top Cartoon Header -->
+    <header class="relative z-40 mt-[7px] h-[55px] px-3 sm:px-6 flex items-center justify-between border-b-[3px] border-[var(--ink)]" style="background: var(--header-bg); backdrop-filter: blur(8px);">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-9 h-9 rounded-xl border-[2.5px] border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] flex items-center justify-center shrink-0" style="background: var(--c2); color: #1F1A24;">
+                <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+            </div>
+            <div class="truncate">
+                <div class="font-comic font-bold text-xs sm:text-sm truncate" style="color: var(--text-main);">คานงัดที่ 5 : พื้นที่นวัตกรรม</div>
+                <div class="text-[10px] sm:text-xs font-medium truncate" style="color: var(--text-muted);">กลุ่มที่ 5 • สำนักงานศึกษาธิการภาค 10</div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            <!-- 4 Cartoon Theme Switcher Dots -->
+            <div class="flex items-center gap-1.5 px-2 py-1 rounded-full border-2 border-[var(--ink)]" style="background: var(--card-bg);" title="เปลี่ยนธีมสีการ์ตูน">
+                <button onclick="setTheme('sunny')" id="dot-sunny" class="theme-dot active-theme" style="background: linear-gradient(135deg, #FF595E 50%, #FFCA3A 50%);" title="Sunny Pop"></button>
+                <button onclick="setTheme('candy')" id="dot-candy" class="theme-dot" style="background: linear-gradient(135deg, #FF4D8D 50%, #2EC4B6 50%);" title="Candy Arcade"></button>
+                <button onclick="setTheme('matcha')" id="dot-matcha" class="theme-dot" style="background: linear-gradient(135deg, #2D936C 50%, #F4D35E 50%);" title="Matcha Adventure"></button>
+                <button onclick="setTheme('midnight')" id="dot-midnight" class="theme-dot" style="background: linear-gradient(135deg, #1D1538 50%, #FFE600 50%);" title="Midnight Comic"></button>
+            </div>
+
+            <!-- Slide Counter Pill -->
+            <div class="comic-badge px-2.5 py-0.5 text-xs font-num" style="background: var(--c2); color: #1F1A24;">
+                <span id="current-slide-num">1</span>/<span id="total-slide-num">11</span>
+            </div>
+
+            <!-- Confetti FX Button -->
+            <button onclick="fireConfetti(70); playSound('sparkle');" title="ยิงพลุฉลอง!" class="comic-btn w-9 h-9 flex items-center justify-center text-sm" style="background: var(--c1); color: #FFF;">
+                <i class="fa-solid fa-party-horn fa-explosion"></i>
+            </button>
+
+            <!-- Sound FX Toggle -->
+            <button id="btn-sound" onclick="toggleSound()" title="เปิด/ปิดเสียงการ์ตูน" class="comic-btn w-9 h-9 flex items-center justify-center text-sm" style="background: var(--c3); color: #1F1A24;">
+                <i id="icon-sound" class="fa-solid fa-volume-high"></i>
+            </button>
+
+            <!-- Grid Overview -->
+            <button onclick="toggleOverviewModal(true); playSound('pop');" title="สารบัญสไลด์ (G)" class="comic-btn hidden sm:flex w-9 h-9 items-center justify-center text-sm" style="background: var(--card-bg); color: var(--text-main);">
+                <i class="fa-solid fa-table-cells-large"></i>
+            </button>
+
+            <!-- Fullscreen -->
+            <button id="btn-fullscreen" title="เต็มหน้าจอ (F)" class="comic-btn hidden sm:flex w-9 h-9 items-center justify-center text-sm" style="background: var(--card-bg); color: var(--text-main);">
+                <i id="icon-fullscreen" class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         MAIN SLIDES VIEWPORT (11 SLIDES)
+         ========================================================= -->
+    <main id="slides-viewport" class="slides-viewport">
+
+        <!-- SLIDE 1: HERO CARTOON COVER -->
+        <section class="slide active" data-title="หน้าปก : คานงัดที่ 5 พื้นที่นวัตกรรม" data-mascot="สวัสดีครับ! ผมน้อง AI ศธภ.10 คลิกที่ตัวผมเพื่อปล่อยพลังคอมมิคได้เลยนะ!">
+            <div class="max-w-5xl mx-auto min-h-full flex flex-col justify-center items-center text-center py-4">
+                
+                <div class="pop-item d1 comic-badge px-4 py-1.5 text-xs sm:text-sm mb-4 inline-flex items-center gap-2" style="background: var(--c2); color: #1F1A24;">
+                    <i class="fa-solid fa-rocket"></i>
+                    กลุ่มที่ 5 &nbsp;•&nbsp; สำนักงานศึกษาธิการภาค 10 (ศธภ.10)
+                </div>
+
+                <!-- Hero Title Card -->
+                <div class="pop-item d2 comic-card comic-gloss px-6 py-6 sm:px-10 sm:py-8 mb-5 max-w-4xl w-full" style="background: var(--card-bg);">
+                    <div class="inline-block px-3 py-1 rounded-xl border-2 border-[var(--ink)] text-xs sm:text-sm font-comic font-bold mb-3" style="background: var(--c1); color: #FFF;">
+                        กิจกรรมถอดบทเรียนความสำเร็จ
+                    </div>
+                    <h1 class="font-comic font-extrabold text-3xl sm:text-5xl md:text-6xl leading-tight mb-3" style="color: var(--text-main);">
+                        คานงัดที่ 5 : <span style="color: var(--c1); text-shadow: 2px 2px 0 var(--ink);">พื้นที่นวัตกรรม</span>
+                    </h1>
+                    <p class="text-sm sm:text-base md:text-lg font-medium max-w-2xl mx-auto leading-relaxed" style="color: var(--text-muted);">
+                        เรียนรู้เชื่อมโยง 7 คานงัดยุทธศาสตร์ สู่การบูรณาการโครงการกับแผนปฏิบัติราชการ
+                    </p>
+                </div>
+
+                <!-- Quick Animated Stats Strip -->
+                <div class="pop-item d3 grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-4xl mb-6">
+                    <div class="comic-card p-3 text-center" style="background: var(--c2); color: #1F1A24;">
+                        <div class="font-num font-bold text-2xl sm:text-3xl"><span class="counter" data-target="5">0</span> จว.</div>
+                        <div class="text-xs font-comic font-bold">อีสานตอนบน 1</div>
+                    </div>
+                    <div class="comic-card p-3 text-center" style="background: var(--c1); color: #FFF;">
+                        <div class="font-num font-bold text-2xl sm:text-3xl"><span class="counter" data-target="49">0</span></div>
+                        <div class="text-xs font-comic font-bold">ผลงาน IFTE (208 รร.)</div>
+                    </div>
+                    <div class="comic-card p-3 text-center" style="background: var(--c3); color: #1F1A24;">
+                        <div class="font-num font-bold text-2xl sm:text-3xl"><span class="counter" data-target="112">0</span></div>
+                        <div class="text-xs font-comic font-bold">รร.คุณภาพดีเยี่ยม</div>
+                    </div>
+                    <div class="comic-card p-3 text-center" style="background: var(--c4); color: #FFF;">
+                        <div class="font-num font-bold text-xl sm:text-2xl mt-1"><span class="counter" data-target="243500">0</span> ฿</div>
+                        <div class="text-xs font-comic font-bold">งบดำเนินงาน ปี 2570</div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="pop-item d4 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="startPresentationAutoPlay()" class="comic-btn px-7 py-3.5 text-sm sm:text-base flex items-center gap-2.5" style="background: var(--c1); color: #FFF;">
+                        <i class="fa-solid fa-play"></i>
+                        เริ่มการนำเสนออัตโนมัติ (Auto-Play)
+                    </button>
+                    <button onclick="goToSlide(1); playSound('pop');" class="comic-btn px-6 py-3.5 text-sm sm:text-base flex items-center gap-2" style="background: var(--c2); color: #1F1A24;">
+                        เปิดสไลด์ถัดไป
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: ใบงานที่ 1 — สำรวจทุนเดิม 4 โครงการปี 2569 (Interactive Flip/Toggle) -->
+        <section class="slide" data-title="ใบงานที่ 1 : สำรวจทุนเดิม 4 โครงการปี 2569" data-mascot="ลองกดปุ่มสลับบนการ์ดเพื่อดูทั้ง 'ทุนเดิม' และ 'ประเด็นที่ควรพัฒนา' ได้เลยครับ!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+                    <div>
+                        <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c2); color: #1F1A24;">ใบงานที่ 1 : สำรวจทุนเดิม จับคู่ยุทธศาสตร์</span>
+                        <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">4 โครงการทุนเดิม ปีงบประมาณ พ.ศ. 2569</h2>
+                    </div>
+                    <div class="text-xs font-comic font-bold px-3 py-1.5 rounded-xl border-2 border-[var(--ink)] self-start" style="background: var(--card-alt);">
+                        <i class="fa-solid fa-hand-pointer mr-1" style="color: var(--c1);"></i> แตะปุ่มในการ์ดเพื่อสลับดูจุดพัฒนา
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Project 1: IFTE -->
+                    <div class="pop-item d2 comic-card p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="comic-badge px-3 py-0.5 text-xs" style="background: var(--c1); color: #FFF;">โครงการที่ 1 • IFTE</span>
+                                <button onclick="toggleCardView(1)" id="btn-card-1" class="comic-btn px-3 py-1 text-xs" style="background: var(--c2); color: #1F1A24;">
+                                    ดูประเด็นควรพัฒนา <i class="fa-solid fa-arrows-rotate ml-1"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-comic font-bold text-base sm:text-lg mb-2">โครงการ Innovation For Thai Education (IFTE)</h3>
+                            <div id="card-1-strength" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                                <strong style="color: var(--c1);">★ ประเด็นสำคัญ (ทุนเดิม):</strong> สะท้อนทุนเดิมที่เข้มแข็งด้านการสร้างและขยายผลนวัตกรรม ครบทั้ง <strong>5 จังหวัด รวม 49 ผลงาน</strong> สถานศึกษานำไปประยุกต์ใช้ <strong>208 แห่ง</strong> พร้อมศูนย์ข้อมูลนวัตกรรมการศึกษาและระบบ <strong>LCF10 Dashboard</strong> ช่วยติดตามผลอย่างโปร่งใส
+                            </div>
+                            <div id="card-1-improve" class="hidden text-sm leading-relaxed p-3 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt); color: var(--text-main);">
+                                <strong style="color: var(--c4);">🔧 ประเด็นที่ควรพัฒนา ปรับปรุง:</strong> จำนวนผลงานระหว่างจังหวัดยังต่างกันมาก (หนองคาย 19, อุดรธานี 15, เลยและบึงกาฬ จว.ละ 6, หนองบัวลำภู 3) จึงควรออกแบบการช่วยเหลือให้เหมาะกับความพร้อมแต่ละจังหวัด ปรับปรุงฐานข้อมูลให้เป็นปัจจุบันและติดตามผลจริงในห้องเรียน
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Learning City Fest 10 -->
+                    <div class="pop-item d3 comic-card p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="comic-badge px-3 py-0.5 text-xs" style="background: var(--c2); color: #1F1A24;">โครงการที่ 2 • มหกรรมวิชาการ</span>
+                                <button onclick="toggleCardView(2)" id="btn-card-2" class="comic-btn px-3 py-1 text-xs" style="background: var(--c2); color: #1F1A24;">
+                                    ดูประเด็นควรพัฒนา <i class="fa-solid fa-arrows-rotate ml-1"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-comic font-bold text-base sm:text-lg mb-2">มหกรรมวิชาการ “เรียนดี มีความสุข” เขตตรวจราชการที่ 10</h3>
+                            <div id="card-2-strength" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                                <strong style="color: var(--c1);">★ ประเด็นสำคัญ (ทุนเดิม):</strong> เวทีกลางแลกเปลี่ยนเรียนรู้ระดับภาคผ่าน <strong>Learning City Fest 10</strong> (ผู้เข้าร่วม <strong>314 คน</strong> พึงพอใจเฉลี่ย <strong>4.63</strong>) และได้รูปแบบ <strong>SPIRAL</strong> ฉบับสมบูรณ์ที่พื้นที่ยอมรับในหลักการ <strong>94%</strong> และผู้ทรงคุณวุฒิรับรอง <strong>100%</strong>
+                            </div>
+                            <div id="card-2-improve" class="hidden text-sm leading-relaxed p-3 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt); color: var(--text-main);">
+                                <strong style="color: var(--c4);">🔧 ประเด็นที่ควรพัฒนา ปรับปรุง:</strong> ควรยกระดับจากการจัดงานมหกรรมเป็นครั้งคราว ไปสู่ระบบนิเวศการเรียนรู้ที่ขับเคลื่อนต่อเนื่องตลอดทั้งปี พร้อมติดตามผลการนำองค์ความรู้จากเวทีไปใช้จริงในโรงเรียน
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: 1 อำเภอ 1 สถานศึกษาคุณภาพ -->
+                    <div class="pop-item d4 comic-card p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="comic-badge px-3 py-0.5 text-xs" style="background: var(--c3); color: #1F1A24;">โครงการที่ 3 • รร.คุณภาพ</span>
+                                <button onclick="toggleCardView(3)" id="btn-card-3" class="comic-btn px-3 py-1 text-xs" style="background: var(--c2); color: #1F1A24;">
+                                    ดูประเด็นควรพัฒนา <i class="fa-solid fa-arrows-rotate ml-1"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-comic font-bold text-base sm:text-lg mb-2">เสริมสร้างความเข้มแข็ง 1 อำเภอ 1 สถานศึกษาคุณภาพฯ</h3>
+                            <div id="card-3-strength" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                                <strong style="color: var(--c1);">★ ประเด็นสำคัญ (ทุนเดิม):</strong> สร้างฐานสถานศึกษาคุณภาพระดับ <strong>“ดีเยี่ยม” ได้ 112 แห่ง</strong> ครบทั้ง 5 จังหวัด (อุดรธานี 60, หนองคาย 22, เลย 16, บึงกาฬ 8, หนองบัวลำภู 6) ซึ่งเป็นต้นแบบที่ดีในการลดความเหลื่อมล้ำระดับอำเภอ
+                            </div>
+                            <div id="card-3-improve" class="hidden text-sm leading-relaxed p-3 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt); color: var(--text-main);">
+                                <strong style="color: var(--c4);">🔧 ประเด็นที่ควรพัฒนา ปรับปรุง:</strong> ควรเชื่อมโยงโรงเรียนคุณภาพทั้ง 112 แห่งให้เป็นเครือข่ายพี่เลี้ยงช่วยถ่ายทอดแนวปฏิบัติที่ดีแก่โรงเรียนใกล้เคียง และมีเกณฑ์ติดตามความยั่งยืนอย่างต่อเนื่อง
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: บริหารงานเชิงพื้นที่แบบบูรณาการ -->
+                    <div class="pop-item d5 comic-card p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-2.5">
+                                <span class="comic-badge px-3 py-0.5 text-xs" style="background: var(--c4); color: #FFF;">โครงการที่ 4 • เชิงพื้นที่</span>
+                                <button onclick="toggleCardView(4)" id="btn-card-4" class="comic-btn px-3 py-1 text-xs" style="background: var(--c2); color: #1F1A24;">
+                                    ดูประเด็นควรพัฒนา <i class="fa-solid fa-arrows-rotate ml-1"></i>
+                                </button>
+                            </div>
+                            <h3 class="font-comic font-bold text-base sm:text-lg mb-2">ขับเคลื่อนข้อเสนอการบริหารงานเชิงพื้นที่แบบบูรณาการฯ</h3>
+                            <div id="card-4-strength" class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                                <strong style="color: var(--c1);">★ ประเด็นสำคัญ (ทุนเดิม):</strong> วางรากฐานทำงานร่วมข้ามภาคส่วนครบ 5 จังหวัด สังเคราะห์ข้อเสนอตรงปัญหาเฉพาะพื้นที่จริง (<strong>อาชีวศึกษาในบึงกาฬ, ปฐมวัยในหนองคายและหนองบัวลำภู, ลดเหลื่อมล้ำเมือง–ชนบทในเลย</strong>)
+                            </div>
+                            <div id="card-4-improve" class="hidden text-sm leading-relaxed p-3 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt); color: var(--text-main);">
+                                <strong style="color: var(--c4);">🔧 ประเด็นที่ควรพัฒนา ปรับปรุง:</strong> ควรกำหนดเจ้าภาพและกติกาการทำงานร่วมกันให้ชัดเจน เพื่อลดงานซ้ำซ้อนระหว่างหน่วยงานต่างสังกัด พร้อมเชื่อมโยงข้อมูลผู้เรียนและตัวชี้วัดร่วมเพื่อติดตามผลทุกไตรมาส
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: เจาะลึกช่องว่าง 5 จังหวัด (Interactive Cartoon Chart) -->
+        <section class="slide" data-title="เจาะลึกช่องว่าง 5 จังหวัด (กราฟการ์ตูน)" data-mascot="ดูกราฟสิครับ! ความพร้อมแต่ละจังหวัดต่างกันชัดเจนเลย ทั้ง IFTE 3-19 และ รร.คุณภาพ 6-60 แห่ง">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+                    <div>
+                        <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c1); color: #FFF;">Data Cartoon Insight • ปี 2569</span>
+                        <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">เจาะลึกช่องว่าง 5 จังหวัด (IFTE & รร.คุณภาพ)</h2>
+                    </div>
+                    <div class="flex gap-1.5">
+                        <button onclick="updateProvinceChart('both')" id="tab-prov-both" class="comic-btn px-3 py-1.5 text-xs" style="background: var(--c2); color: #1F1A24;">เทียบคู่</button>
+                        <button onclick="updateProvinceChart('ifte')" id="tab-prov-ifte" class="comic-btn px-3 py-1.5 text-xs" style="background: var(--card-bg); color: var(--text-main);">IFTE (49)</button>
+                        <button onclick="updateProvinceChart('school')" id="tab-prov-school" class="comic-btn px-3 py-1.5 text-xs" style="background: var(--card-bg); color: var(--text-main);">รร.คุณภาพ (112)</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Chart -->
+                    <div class="pop-item d2 lg:col-span-8 comic-card p-4 sm:p-5">
+                        <div class="relative w-full h-[250px] sm:h-[300px]">
+                            <canvas id="provinceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Context Highlights -->
+                    <div class="pop-item d3 lg:col-span-4 flex flex-col gap-3">
+                        <div class="comic-card p-4" style="background: var(--c2); color: #1F1A24;">
+                            <div class="font-comic font-bold text-sm mb-1"><i class="fa-solid fa-bolt mr-1"></i> ตัวเลขความต่างที่ชัดเจน</div>
+                            <div class="text-xs sm:text-sm font-medium leading-relaxed">
+                                • IFTE รวม <strong>49 ผลงาน</strong> (208 รร.) : หนองคาย 19 → หนองบัวลำภู 3<br>
+                                • รร.คุณภาพ <strong>112 แห่ง</strong> : อุดรธานี 60 → หนองบัวลำภู 6
+                            </div>
+                        </div>
+
+                        <div class="comic-card p-4 flex-1">
+                            <div class="font-comic font-bold text-sm mb-2.5" style="color: var(--c1);">
+                                <i class="fa-solid fa-map-pin mr-1"></i> ปัญหาเฉพาะพื้นที่ที่สังเคราะห์ได้
+                            </div>
+                            <div class="space-y-2 text-xs sm:text-sm">
+                                <div class="p-2 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                    <strong>บึงกาฬ :</strong> พัฒนาอาชีวศึกษา
+                                </div>
+                                <div class="p-2 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                    <strong>หนองคาย & หนองบัวลำภู :</strong> ปฐมวัย
+                                </div>
+                                <div class="p-2 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                    <strong>เลย :</strong> ลดความเหลื่อมล้ำเมือง–ชนบท
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: ใบงานที่ 2 — ตลาดนัดบูรณาการ (ฟันเฟืองเชื่อมคานงัด) -->
+        <section class="slide" data-title="ใบงานที่ 2 : ตลาดนัดบูรณาการ" data-mascot="คานงัดที่ 5 หมุนเชื่อมกับอีก 3 คานงัดเหมือนฟันเฟืองยักษ์ เพื่อช่วย 5 จังหวัดได้อย่างตรงจุด!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 mb-4">
+                    <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c3); color: #1F1A24;">ใบงานที่ 2 : ตลาดนัดบูรณาการ</span>
+                    <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">ฟันเฟืองเชื่อมโยง 4 คานงัดยุทธศาสตร์</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center mb-4">
+                    <!-- Spinning Cartoon Gear Center -->
+                    <div class="pop-item d2 lg:col-span-4 flex flex-col items-center justify-center">
+                        <div class="relative w-48 h-48 sm:w-56 sm:h-56 flex items-center justify-center">
+                            <i class="fa-solid fa-gear gear-spin text-[180px] sm:text-[210px] opacity-25 absolute" style="color: var(--c1);"></i>
+                            <div class="comic-card w-40 h-40 sm:w-44 sm:h-44 rounded-full flex flex-col items-center justify-center text-center p-4" style="background: var(--c2); color: #1F1A24;">
+                                <i class="fa-solid fa-lightbulb text-2xl mb-1" style="color: var(--c1);"></i>
+                                <div class="font-comic font-extrabold text-base sm:text-lg leading-tight">คานงัดที่ 5</div>
+                                <div class="text-xs font-bold">พื้นที่นวัตกรรม</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 Integrated Levers -->
+                    <div class="pop-item d3 lg:col-span-8 space-y-3">
+                        <div class="comic-card p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl border-2 border-[var(--ink)] flex items-center justify-center font-num font-bold text-lg shrink-0" style="background: var(--c1); color: #FFF;">1</div>
+                            <div class="text-sm sm:text-base font-comic font-bold">คานงัดด้านธรรมาภิบาล ระบบข้อมูลสารสนเทศ และการบริหารเชิงพื้นที่แบบบูรณาการ</div>
+                        </div>
+                        <div class="comic-card p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl border-2 border-[var(--ink)] flex items-center justify-center font-num font-bold text-lg shrink-0" style="background: var(--c3); color: #1F1A24;">2</div>
+                            <div class="text-sm sm:text-base font-comic font-bold">คานงัดด้านการพัฒนาสมรรถนะครูและบุคลากรทางการศึกษา</div>
+                        </div>
+                        <div class="comic-card p-3.5 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl border-2 border-[var(--ink)] flex items-center justify-center font-num font-bold text-lg shrink-0" style="background: var(--c4); color: #FFF;">3</div>
+                            <div class="text-sm sm:text-base font-comic font-bold">คานงัดด้านการส่งเสริมการเรียนรู้ตลอดชีวิตและระบบนิเวศการเรียนรู้</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rationale Box -->
+                <div class="pop-item d4 comic-card-alt p-4 sm:p-5">
+                    <div class="font-comic font-bold text-sm sm:text-base mb-1.5" style="color: var(--c1);">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i> เหตุผลความจำเป็นในการบูรณาการ
+                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-main);">
+                        ทั้ง 5 จังหวัดมีความพร้อมและต้นทุนต่างกันมาก (<strong>IFTE 3–19 ผลงาน</strong>, <strong>รร.คุณภาพ 6–60 แห่ง</strong>) การส่งนโยบายหรือวิธีช่วยเหลือแบบเดียวกันหมดลงไปทุกจังหวัดจึงไม่ตอบโจทย์พื้นที่จริง การเตรียมความพร้อมสู่พื้นที่นวัตกรรมทำแยกส่วนไม่ได้ ต้องอาศัย <strong>ฐานข้อมูลร่วมและกลไกไม่ซ้ำซ้อน</strong> ระหว่าง ศธจ. เขตพื้นที่ฯ และภาคีเครือข่าย ควบคู่กับการพัฒนาคนให้ใช้ข้อมูลและเทคโนโลยีอย่างมีวิจารณญาณ
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: แนวคิดสำคัญในการขับเคลื่อน (หัวใจของโครงการ) -->
+        <section class="slide" data-title="แนวคิดสำคัญ & AI Human-in-the-Loop" data-mascot="AI เป็นผู้ช่วยสุดฉลาด แต่ 'คน' เป็นผู้ตรวจสอบและตัดสินใจทุกครั้งครับ!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 mb-4">
+                    <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c4); color: #FFF;">Core Concept • หัวใจการขับเคลื่อน</span>
+                    <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">แนวคิดสำคัญในการขับเคลื่อน</h2>
+                </div>
+
+                <!-- Big Comic Banner -->
+                <div class="pop-item d2 comic-card comic-gloss p-5 sm:p-7 text-center mb-5" style="background: var(--c2); color: #1F1A24;">
+                    <div class="font-comic font-extrabold text-xl sm:text-3xl md:text-4xl leading-snug">
+                        “จังหวัดต่างกัน ความพร้อมต่างกัน<br class="hidden sm:inline">
+                        การสนับสนุนจากระดับภาคจึงต้องต่างกัน”
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="pop-item d3 comic-card p-5">
+                        <div class="w-12 h-12 rounded-2xl border-2 border-[var(--ink)] flex items-center justify-center text-xl mb-3" style="background: var(--c1); color: #FFF;">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <h3 class="font-comic font-bold text-base sm:text-lg mb-2">ยกระดับบทบาท ศธภ.10</h3>
+                        <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                            จาก <span class="line-through">ผู้ประสานงานทั่วไป</span> สู่ <strong>หน่วยงานสนับสนุนเชิงยุทธศาสตร์</strong> ที่ใช้ข้อมูลจริงเป็นตัวนำในการขับเคลื่อน
+                        </p>
+                    </div>
+
+                    <div class="pop-item d4 comic-card p-5">
+                        <div class="w-12 h-12 rounded-2xl border-2 border-[var(--ink)] flex items-center justify-center text-xl mb-3" style="background: var(--c3); color: #1F1A24;">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h3 class="font-comic font-bold text-base sm:text-lg mb-2">ระบบตรวจความพร้อม + AI</h3>
+                        <p class="text-sm leading-relaxed mb-2.5" style="color: var(--text-muted);">
+                            จับคู่ความช่วยเหลือเฉพาะจังหวัด + <strong>ผู้ช่วย AI</strong> อ่านและเปรียบเทียบแผนงานข้ามหน่วยงานเพื่อหาจุดซ้ำซ้อน
+                        </p>
+                        <div class="px-2.5 py-1.5 rounded-xl border-2 border-[var(--ink)] text-xs font-comic font-bold" style="background: var(--card-alt);">
+                            🛡️ Human-in-the-loop: คนตรวจสอบทุกครั้ง ไม่ปล่อย AI ตัดสินใจเอง
+                        </div>
+                    </div>
+
+                    <div class="pop-item d5 comic-card p-5">
+                        <div class="w-12 h-12 rounded-2xl border-2 border-[var(--ink)] flex items-center justify-center text-xl mb-3" style="background: var(--c4); color: #FFF;">
+                            <i class="fa-solid fa-puzzle-piece"></i>
+                        </div>
+                        <h3 class="font-comic font-bold text-base sm:text-lg mb-2">ต่อยอดทุนเดิมอย่างมีระบบ</h3>
+                        <p class="text-sm leading-relaxed" style="color: var(--text-muted);">
+                            เชื่อมโยง <strong>SPIRAL</strong> และ <strong>LCF10 LOOP</strong> เฉพาะส่วนที่พร้อมใช้งาน กำหนดชื่อเครื่องมือหลังเก็บข้อมูลจริง เพื่อขยายผลในปี 2571
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: ใบงานที่ 3 — โครงการบูรณาการ & วัตถุประสงค์ 4 ข้อ -->
+        <section class="slide" data-title="ใบงานที่ 3 : โครงการบูรณาการ & วัตถุประสงค์ 4 ข้อ" data-mascot="นี่คือภารกิจหลัก 4 ข้อของโครงการปี 2570 เพื่อปูทางสู่ปี 2571 ครับ!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 mb-4">
+                    <span class="comic-badge px-3 py-1 text-xs inline-block mb-2" style="background: var(--c1); color: #FFF;">ใบงานที่ 3 : ส่งเสริมเพื่อเติมเต็ม • โครงการปี 2570</span>
+                    <div class="comic-card p-4 sm:p-5" style="background: var(--card-alt);">
+                        <div class="text-xs font-comic font-bold mb-1" style="color: var(--c1);">ชื่อโครงการบูรณาการ</div>
+                        <h2 class="font-comic font-extrabold text-base sm:text-xl md:text-2xl leading-snug">
+                            การพัฒนารูปแบบการสนับสนุนเชิงยุทธศาสตร์ระดับภาคด้วยปัญญาประดิษฐ์ตามระดับความพร้อมของจังหวัดเพื่อขับเคลื่อนสู่พื้นที่นวัตกรรมการศึกษาในกลุ่มจังหวัดภาคตะวันออกเฉียงเหนือตอนบน 1
+                        </h2>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="pop-item d2 comic-card p-4 sm:p-5 flex gap-3.5 items-start">
+                        <div class="w-11 h-11 rounded-2xl border-[2.5px] border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] flex items-center justify-center font-num font-bold text-xl shrink-0" style="background: var(--c1); color: #FFF;">1</div>
+                        <div>
+                            <h3 class="font-comic font-bold text-base mb-1">ศึกษาความพร้อม 5 จว. & ถอดบทเรียน</h3>
+                            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">ศึกษาความพร้อม จุดแข็ง ช่องว่าง ความต้องการช่วยเหลือทั้ง 5 จังหวัด พร้อมถอดบทเรียนช่วงเริ่มต้นจากจังหวัดที่สำเร็จแล้ว (<strong>บุรีรัมย์และศรีสะเกษ</strong>)</p>
+                        </div>
+                    </div>
+
+                    <div class="pop-item d3 comic-card p-4 sm:p-5 flex gap-3.5 items-start">
+                        <div class="w-11 h-11 rounded-2xl border-[2.5px] border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] flex items-center justify-center font-num font-bold text-xl shrink-0" style="background: var(--c2); color: #1F1A24;">2</div>
+                        <div>
+                            <h3 class="font-comic font-bold text-base mb-1">สร้างและตรวจสอบคุณภาพระบบ + AI</h3>
+                            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">สร้างและตรวจสอบคุณภาพรูปแบบการสนับสนุนฯ เครื่องมือประเมินความพร้อม เกณฑ์เลือกวิธีช่วยเหลือ และชุดเครื่องมือ AI ช่วยวิเคราะห์เอกสาร</p>
+                        </div>
+                    </div>
+
+                    <div class="pop-item d4 comic-card p-4 sm:p-5 flex gap-3.5 items-start">
+                        <div class="w-11 h-11 rounded-2xl border-[2.5px] border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] flex items-center justify-center font-num font-bold text-xl shrink-0" style="background: var(--c3); color: #1F1A24;">3</div>
+                        <div>
+                            <h3 class="font-comic font-bold text-base mb-1">ทดลองใช้จริง 2 จังหวัด (8 สัปดาห์)</h3>
+                            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">ทดลองใช้ระบบจริงใน 2 จังหวัดที่มีความพร้อมต่างกัน เป็นเวลา <strong>8 สัปดาห์</strong> เพื่อดูว่าใช้งานได้จริง ยอมรับได้ และช่วยลดงานซ้ำซ้อนได้แค่ไหน</p>
+                        </div>
+                    </div>
+
+                    <div class="pop-item d5 comic-card p-4 sm:p-5 flex gap-3.5 items-start">
+                        <div class="w-11 h-11 rounded-2xl border-[2.5px] border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] flex items-center justify-center font-num font-bold text-xl shrink-0" style="background: var(--c4); color: #FFF;">4</div>
+                        <div>
+                            <h3 class="font-comic font-bold text-base mb-1">ปรับปรุงสมบูรณ์ & แผนรายจังหวัด ปี 2571</h3>
+                            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">ปรับปรุงรูปแบบให้สมบูรณ์และจัดทำแผนสนับสนุนเฉพาะรายจังหวัดครบทั้ง <strong>5 จังหวัด</strong> สำหรับนำไปใช้จริงในปีงบประมาณ พ.ศ. 2571</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: เป้าหมาย — ผลผลิต (Output 6 ข้อ) & ผลลัพธ์ (Outcome 2 ข้อ) -->
+        <section class="slide" data-title="เป้าหมาย : ผลผลิต (Output) & ผลลัพธ์ (Outcome)" data-mascot="ผลผลิตจัดเต็ม 6 ข้อ และผลลัพธ์ระยะยาวอีก 2 ข้อชัดเจนตรวจสอบได้ครับ!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 mb-4">
+                    <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c2); color: #1F1A24;">Project Goals • เป้าหมายความสำเร็จ</span>
+                    <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">ผลผลิต (Output 6 ข้อ) & ผลลัพธ์ (Outcome 2 ข้อ)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Output 6 Items -->
+                    <div class="pop-item d2 lg:col-span-7 comic-card p-4 sm:p-5">
+                        <div class="font-comic font-bold text-base sm:text-lg mb-3 flex items-center gap-2" style="color: var(--c1);">
+                            <i class="fa-solid fa-box-open"></i> 1. ผลผลิต (Output) 6 รายการ
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                            <div class="p-2.5 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                <strong>1)</strong> ข้อมูลวิเคราะห์ความพร้อมและแผนภาพช่องว่างครบทั้ง <strong>5 จังหวัด</strong>
+                            </div>
+                            <div class="p-2.5 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                <strong>2)</strong> รายงานถอดบทเรียนพื้นที่นวัตกรรม 2 จว. (<strong>บุรีรัมย์–ศรีสะเกษ</strong>)
+                            </div>
+                            <div class="p-2.5 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                <strong>3)</strong> รูปแบบการสนับสนุนฯ ฉบับสมบูรณ์ คู่มือปฏิบัติงาน คู่มือประเมินความพร้อม และรายงาน 1 ชุด
+                            </div>
+                            <div class="p-2.5 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                <strong>4)</strong> ชุดเครื่องมือ AI วิเคราะห์เอกสาร/ตรวจซ้ำซ้อน (ทดสอบอิสระ <strong>30–60 กรณี</strong> เทียบเวลาใช้/ไม่ใช้ AI)
+                            </div>
+                            <div class="p-2.5 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                <strong>5)</strong> ผลทดลอง 2 จว., ชิ้นงานอบรม, ข้อเสนอเชิงนโยบายและแผนปี 2571 ครบ 5 จว., <strong>บทความวิจัย 1 เรื่อง</strong>
+                            </div>
+                            <div class="p-2.5 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                                <strong>6)</strong> พัฒนาสมรรถนะทีมระดับภาค <strong>10 คน</strong> + ทีมจังหวัดนำร่อง 2 จว. (จว.ละ <strong>10–15 คน</strong>)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Outcome 2 Items -->
+                    <div class="pop-item d3 lg:col-span-5 comic-card p-4 sm:p-5 flex flex-col justify-between" style="background: var(--c2); color: #1F1A24;">
+                        <div>
+                            <div class="font-comic font-bold text-base sm:text-lg mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-trophy"></i> 2. ผลลัพธ์ (Outcome) 2 ด้าน
+                            </div>
+                            <div class="space-y-3">
+                                <div class="p-3.5 rounded-2xl border-[2.5px] border-[var(--ink)] bg-white text-[#1F1A24]">
+                                    <div class="font-comic font-bold text-sm mb-1" style="color: var(--c1);">★ ผลลัพธ์ที่ 1 : ระบบวินิจฉัยระดับภาค</div>
+                                    <p class="text-xs sm:text-sm leading-relaxed">ศธภ.10 มีระบบวินิจฉัยความพร้อมและจัดลำดับความช่วยเหลือที่มีหลักฐานตรวจสอบได้ พร้อมทีมงานที่ใช้ข้อมูลเป็น</p>
+                                </div>
+                                <div class="p-3.5 rounded-2xl border-[2.5px] border-[var(--ink)] bg-white text-[#1F1A24]">
+                                    <div class="font-comic font-bold text-sm mb-1" style="color: var(--c4);">★ ผลลัพธ์ที่ 2 : แผนพัฒนาเฉพาะพื้นที่</div>
+                                    <p class="text-xs sm:text-sm leading-relaxed">จังหวัดทั้ง 5 แห่งมีแผนพัฒนาเฉพาะพื้นที่ของตนเอง โดยไม่ปะปนกับสถานะทางกฎหมายของการประกาศพื้นที่นวัตกรรม</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: ตัวชี้วัดความสำเร็จ (KPIs เหรียญรางวัลการ์ตูน) -->
+        <section class="slide" data-title="ตัวชี้วัดความสำเร็จ (เชิงปริมาณ & เชิงคุณภาพ)" data-mascot="มาตรฐานเป๊ะมาก! AI แม่นยำ ≥ 90% และต้องไม่มีข้อมูลแต่งขึ้นเองแม้แต่กรณีเดียว!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 mb-4">
+                    <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c3); color: #1F1A24;">KPIs & Quality Medals</span>
+                    <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">ตัวชี้วัดความสำเร็จ (เชิงปริมาณ & เชิงคุณภาพ)</h2>
+                </div>
+
+                <!-- 4 Highlight Badges -->
+                <div class="pop-item d2 grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+                    <div class="comic-card p-3 text-center" style="background: var(--c1); color: #FFF;">
+                        <div class="font-num font-bold text-2xl sm:text-3xl">≥ <span class="counter" data-target="90">0</span>%</div>
+                        <div class="text-xs font-comic font-bold">AI ถูกต้อง/อ้างอิง</div>
+                    </div>
+                    <div class="comic-card p-3 text-center" style="background: var(--c3); color: #1F1A24;">
+                        <div class="font-num font-bold text-2xl sm:text-3xl">0 กรณี</div>
+                        <div class="text-xs font-comic font-bold">Zero Hallucination</div>
+                    </div>
+                    <div class="comic-card p-3 text-center" style="background: var(--c2); color: #1F1A24;">
+                        <div class="font-num font-bold text-2xl sm:text-3xl"><span class="counter" data-target="28">0</span> ชม.</div>
+                        <div class="text-xs font-comic font-bold">อบรมพัฒนาทีมงาน</div>
+                    </div>
+                    <div class="comic-card p-3 text-center" style="background: var(--c4); color: #FFF;">
+                        <div class="font-num font-bold text-2xl sm:text-3xl">≥ 3.50</div>
+                        <div class="text-xs font-comic font-bold">ใช้งานจริง (เต็ม 5.00)</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="pop-item d3 comic-card p-4 sm:p-5">
+                        <h3 class="font-comic font-bold text-base mb-2.5" style="color: var(--c1);">
+                            <i class="fa-solid fa-medal mr-1"></i> ตัวชี้วัดเชิงปริมาณ
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm" style="color: var(--text-muted);">
+                            <li>• ข้อมูลความพร้อมครบ <strong>5 จว.</strong> + รายงานถอดบทเรียน <strong>2 จว.</strong></li>
+                            <li>• ชุดเครื่องมือ AI ทดสอบอิสระ <strong>≥ 30 กรณี (เป้า 60 กรณี)</strong></li>
+                            <li>• ทดลองจริง <strong>2 จว.</strong> (จว.ละ 1–2 ประเด็น) นาน <strong>8 สัปดาห์</strong> + อบรม <strong>28 ชม.สอน</strong></li>
+                            <li>• แผนปี 2571 ครบ <strong>5 จว.</strong> + ส่งบทความวารสารฐาน <strong>TCI 1 เรื่อง</strong> (ภายใน ก.ย. 2570)</li>
+                        </ul>
+                    </div>
+
+                    <div class="pop-item d4 comic-card p-4 sm:p-5">
+                        <h3 class="font-comic font-bold text-base mb-2.5" style="color: var(--c4);">
+                            <i class="fa-solid fa-shield-heart mr-1"></i> ตัวชี้วัดเชิงคุณภาพ
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm" style="color: var(--text-muted);">
+                            <li>• ผู้เชี่ยวชาญตรวจ <strong>IOC ≥ 0.50</strong>, ผู้ประเมิน 2 คนสอดคล้องกัน, ใช้งานจริง <strong>≥ 3.50/5.00</strong></li>
+                            <li>• AI ถูกต้อง/อ้างอิง <strong>≥ 90%</strong>, ครบถ้วน <strong>≥ 85%</strong>, ข้อมูลแต่งขึ้นเอง <strong>0 กรณี</strong></li>
+                            <li>• หลักฐานข้อมูลครบขึ้น <strong>≥ 10 จุดร้อยละ</strong> (หรือคงระดับ ≥ 90%)</li>
+                            <li>• รายงานผลการลดงานซ้ำซ้อนตามจริงครบทั้ง <strong>4 ระดับ</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: เส้นทางกิจกรรม 5 ระยะ (Interactive Cartoon Road Map) -->
+        <section class="slide" data-title="เส้นทางกิจกรรม 5 ระยะ (ปี 2570)" data-mascot="แตะที่สถานีแต่ละระยะเพื่อดูรายละเอียดภารกิจผจญภัยตลอดปี 2570 ได้เลย!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 mb-4">
+                    <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c1); color: #FFF;">Adventure Road Map • ปี 2570</span>
+                    <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">เส้นทางกิจกรรม 5 ระยะ (คลิกโฟกัสแต่ละสถานี)</h2>
+                </div>
+
+                <!-- 5 Interactive Station Cards -->
+                <div class="pop-item d2 grid grid-cols-1 md:grid-cols-5 gap-3 mb-4">
+                    <div onclick="selectStation(1)" id="st-1" class="station-card active-station comic-card p-3.5">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-num font-bold text-xs px-2 py-0.5 rounded-full border-2 border-[var(--ink)] bg-white text-[#1F1A24]">ระยะ 1</span>
+                            <i class="fa-solid fa-binoculars"></i>
+                        </div>
+                        <div class="text-[11px] font-bold opacity-80">ม.ค. – เม.ย. 70</div>
+                        <div class="font-comic font-bold text-sm mt-0.5">สำรวจและดูงาน</div>
+                    </div>
+
+                    <div onclick="selectStation(2)" id="st-2" class="station-card comic-card p-3.5">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-num font-bold text-xs px-2 py-0.5 rounded-full border-2 border-[var(--ink)] bg-white text-[#1F1A24]">ระยะ 2</span>
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div class="text-[11px] font-bold opacity-80">เม.ย. – พ.ค. 70</div>
+                        <div class="font-comic font-bold text-sm mt-0.5">ออกแบบระบบ & AI</div>
+                    </div>
+
+                    <div onclick="selectStation(3)" id="st-3" class="station-card comic-card p-3.5">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-num font-bold text-xs px-2 py-0.5 rounded-full border-2 border-[var(--ink)] bg-white text-[#1F1A24]">ระยะ 3</span>
+                            <i class="fa-solid fa-clipboard-check"></i>
+                        </div>
+                        <div class="text-[11px] font-bold opacity-80">พ.ค. 70</div>
+                        <div class="font-comic font-bold text-sm mt-0.5">ตรวจคุณภาพก่อนใช้</div>
+                    </div>
+
+                    <div onclick="selectStation(4)" id="st-4" class="station-card comic-card p-3.5">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-num font-bold text-xs px-2 py-0.5 rounded-full border-2 border-[var(--ink)] bg-white text-[#1F1A24]">ระยะ 4</span>
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <div class="text-[11px] font-bold opacity-80">มิ.ย. – ก.ค. 70</div>
+                        <div class="font-comic font-bold text-sm mt-0.5">ทดลองใช้ 2 จังหวัด</div>
+                    </div>
+
+                    <div onclick="selectStation(5)" id="st-5" class="station-card comic-card p-3.5">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <span class="font-num font-bold text-xs px-2 py-0.5 rounded-full border-2 border-[var(--ink)] bg-white text-[#1F1A24]">ระยะ 5</span>
+                            <i class="fa-solid fa-flag-checkered"></i>
+                        </div>
+                        <div class="text-[11px] font-bold opacity-80">ส.ค. – ก.ย. 70</div>
+                        <div class="font-comic font-bold text-sm mt-0.5">สรุปผล & ขยายผล</div>
+                    </div>
+                </div>
+
+                <!-- Focused Station Detail Box -->
+                <div id="station-detail" class="pop-item d3 comic-card p-5" style="background: var(--card-alt);">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: แดชบอร์ดงบประมาณ 243,500 บาท -->
+        <section class="slide" data-title="งบประมาณดำเนินงาน 243,500 บาท" data-mascot="งบ 243,500 บาท คุมค่าใช้จ่ายสุดคุ้ม! ลองกดสลับดูกราฟทั้ง 3 มุมมองนะครับ!">
+            <div class="max-w-6xl mx-auto">
+                <div class="pop-item d1 flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+                    <div>
+                        <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c2); color: #1F1A24;">งบดำเนินงาน ศธภ.10 ประจำปีงบประมาณ พ.ศ. 2570</span>
+                        <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">งบประมาณรวม <span class="font-num" style="color: var(--c1);"><span class="counter" data-target="243500">0</span> บาท</span></h2>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="updateBudgetChart('activity')" id="tab-bud-activity" class="comic-btn px-3 py-1.5 text-xs" style="background: var(--c2); color: #1F1A24;">ตามกิจกรรม</button>
+                        <button onclick="updateBudgetChart('category')" id="tab-bud-category" class="comic-btn px-3 py-1.5 text-xs" style="background: var(--card-bg); color: var(--text-main);">ตามหมวด</button>
+                        <button onclick="updateBudgetChart('quarter')" id="tab-bud-quarter" class="comic-btn px-3 py-1.5 text-xs" style="background: var(--card-bg); color: var(--text-main);">ตามไตรมาส</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div class="pop-item d2 lg:col-span-7 comic-card p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
+                        <div class="relative w-full sm:w-1/2 h-[210px] sm:h-[240px]">
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                        <div id="budget-legend" class="w-full sm:w-1/2 space-y-2 text-xs sm:text-sm"></div>
+                    </div>
+
+                    <div class="pop-item d3 lg:col-span-5 comic-card p-5" style="background: var(--card-alt);">
+                        <div class="font-comic font-bold text-base mb-3" style="color: var(--c1);">
+                            <i class="fa-solid fa-piggy-bank mr-1"></i> หมายเหตุความคุ้มค่า
+                        </div>
+                        <ul class="space-y-2.5 text-xs sm:text-sm leading-relaxed" style="color: var(--text-main);">
+                            <li>✅ ต่อยอดทุนเดิมปี 2569 (<strong>SPIRAL, IFTE, LCF10 LOOP, รร.คุณภาพ 112 แห่ง</strong>) โดยความสำเร็จปี 2570 ไม่ขึ้นกับความพร้อมเต็มรูปแบบของแพลตฟอร์มเดิม</li>
+                            <li>🏛️ คุมค่าใช้จ่ายด้วยการ <strong>เน้นจัดประชุม ณ สถานที่ราชการ</strong></li>
+                            <li>☁️ <strong>ไม่เช่าคลาวด์ใหม่</strong> โดยบูรณาการใช้พื้นที่ร่วมกับโครงการอื่น</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: ข้อเสนอแนะเพิ่มเติม 3 ประการ & ฉากจบสุดปัง -->
+        <section class="slide" data-title="ข้อเสนอแนะเพิ่มเติม 3 ประการ & ฉากจบ" data-mascot="เย้! จบการนำเสนอแล้ว กดปุ่มยิงพลุฉลองความสำเร็จกันเลยครับ!">
+            <div class="max-w-6xl mx-auto flex flex-col justify-center min-h-full py-2">
+                <div class="pop-item d1 text-center mb-5">
+                    <span class="comic-badge px-4 py-1 text-xs inline-block mb-2" style="background: var(--c3); color: #1F1A24;">Strategic Recommendations • ก้าวต่อไปสู่ปี 2571</span>
+                    <h2 class="font-comic font-extrabold text-2xl sm:text-4xl">ข้อเสนอแนะเพิ่มเติม 3 ประการ</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <div class="pop-item d2 comic-card p-5">
+                        <div class="w-11 h-11 rounded-2xl border-2 border-[var(--ink)] flex items-center justify-center text-lg mb-3" style="background: var(--c1); color: #FFF;">
+                            <i class="fa-solid fa-calendar-days"></i>
+                        </div>
+                        <h3 class="font-comic font-bold text-base mb-2">1. วางปฏิทินและเชื่อมข้อมูลแต่ต้นปี</h3>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+                            ศธภ.10 จังหวัด เขตพื้นที่ฯ และภาคี ควรตกลงรอบเก็บข้อมูลร่วมกันตั้งแต่ต้นปี เพื่อลดภาระงานเอกสารและการรายงานซ้ำซ้อนของโรงเรียน
+                        </p>
+                    </div>
+
+                    <div class="pop-item d3 comic-card p-5">
+                        <div class="w-11 h-11 rounded-2xl border-2 border-[var(--ink)] flex items-center justify-center text-lg mb-3" style="background: var(--c2); color: #1F1A24;">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="font-comic font-bold text-base mb-2">2. ประสานวิชาการและการเงินล่วงหน้า</h3>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+                            ยืนยันข้อตกลงกับมหาวิทยาลัยแยกชั่วโมงสอน (<strong>28 ชม.</strong>) ออกจากงานที่ปรึกษา + ตรวจระเบียบค่าเดินทาง ค่าวิทยากรออนไลน์ และจัดซื้อบริการ AI ผ่านตัวแทนในประเทศที่ออกใบกำกับภาษีไทยได้
+                        </p>
+                    </div>
+
+                    <div class="pop-item d4 comic-card p-5">
+                        <div class="w-11 h-11 rounded-2xl border-2 border-[var(--ink)] flex items-center justify-center text-lg mb-3" style="background: var(--c3); color: #1F1A24;">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="font-comic font-bold text-base mb-2">3. ขยายผลแบบค่อยเป็นค่อยไป</h3>
+                        <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--text-muted);">
+                            นำบทเรียนจาก <strong>2 จังหวัดในปี 2570</strong> มาปรับให้ใช้งานง่ายขึ้น แล้วจึงขยายครบทั้ง <strong>5 จังหวัดในปี 2571</strong> ควบคู่ติดตามผลลัพธ์ครูและนักเรียนระยะยาว
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Celebration Action Buttons -->
+                <div class="pop-item d5 flex flex-wrap items-center justify-center gap-3">
+                    <button onclick="fireConfetti(120); playSound('sparkle'); spawnPopWord('สุดยอด!!', window.innerWidth/2, window.innerHeight/2);" class="comic-btn px-7 py-3.5 text-sm sm:text-base flex items-center gap-2" style="background: var(--c2); color: #1F1A24;">
+                        <i class="fa-solid fa-champagne-glasses"></i>
+                        ยิงพลุฉลองความสำเร็จ!
+                    </button>
+                    <button onclick="replayPresentation()" class="comic-btn px-6 py-3.5 text-sm sm:text-base flex items-center gap-2" style="background: var(--c1); color: #FFF;">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        เริ่มเล่นใหม่ตั้งแต่ต้น
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =========================================================
+         INTERACTIVE CARTOON MASCOT ("น้อง AI ศธภ.10")
+         ========================================================= -->
+    <div class="mascot-wrapper">
+        <div id="mascot-bubble" class="mascot-bubble">
+            สวัสดีครับ! ผมน้อง AI ศธภ.10 คลิกที่ตัวผมเพื่อปล่อยพลังคอมมิคได้เลยนะ!
+        </div>
+        <div id="mascot-bot" class="mascot-bot" onclick="onMascotClick(event)" title="คลิกน้อง AI ศธภ.10!">
+            <svg viewBox="0 0 100 110" width="100%" height="100%">
+                <!-- Antenna -->
+                <g class="bot-antenna">
+                    <line x1="50" y1="24" x2="50" y2="10" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+                    <circle cx="50" cy="8" r="6" fill="var(--c1)" stroke="var(--ink)" stroke-width="3"/>
+                </g>
+                <!-- Ears -->
+                <rect x="10" y="38" width="10" height="22" rx="5" fill="var(--c2)" stroke="var(--ink)" stroke-width="3"/>
+                <rect x="80" y="38" width="10" height="22" rx="5" fill="var(--c2)" stroke="var(--ink)" stroke-width="3"/>
+                <!-- Head -->
+                <rect x="18" y="22" width="64" height="52" rx="20" fill="var(--card-bg)" stroke="var(--ink)" stroke-width="4"/>
+                <!-- Visor Screen -->
+                <rect x="26" y="32" width="48" height="30" rx="12" fill="var(--ink)"/>
+                <!-- Eyes -->
+                <circle class="bot-eye" cx="39" cy="46" r="5" fill="var(--c3)"/>
+                <circle class="bot-eye" cx="61" cy="46" r="5" fill="var(--c3)"/>
+                <!-- Happy Smile -->
+                <path d="M44,54 Q50,60 56,54" fill="none" stroke="var(--c2)" stroke-width="3" stroke-linecap="round"/>
+                <!-- Body -->
+                <path d="M30,74 L70,74 L76,98 Q76,104 68,104 L32,104 Q24,104 24,98 Z" fill="var(--c1)" stroke="var(--ink)" stroke-width="4"/>
+                <!-- Chest Badge -->
+                <circle cx="50" cy="89" r="8" fill="var(--c2)" stroke="var(--ink)" stroke-width="2.5"/>
+                <text x="50" y="92" text-anchor="middle" font-size="8" font-weight="800" fill="#1F1A24" font-family="Fredoka">AI</text>
+            </svg>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         BOTTOM CARTOON AUTOMATION CONTROL DOCK
+         ========================================================= -->
+    <footer class="relative z-40 h-[68px] px-3 sm:px-6 flex items-center justify-between border-t-[3px] border-[var(--ink)]" style="background: var(--header-bg); backdrop-filter: blur(8px);">
+        <!-- Prev / Next -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <button id="btn-prev" title="สไลด์ก่อนหน้า" class="comic-btn w-10 h-10 flex items-center justify-center" style="background: var(--card-bg); color: var(--text-main);">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button id="btn-next" title="สไลด์ถัดไป" class="comic-btn w-10 h-10 flex items-center justify-center" style="background: var(--card-bg); color: var(--text-main);">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <!-- Center: Auto-Play / Speed / Loop -->
+        <div class="flex items-center gap-2">
+            <button id="btn-play-pause" title="เล่น/หยุดอัตโนมัติ (Spacebar)" class="comic-btn px-4 h-10 text-xs sm:text-sm flex items-center gap-2" style="background: var(--c1); color: #FFF;">
+                <i id="icon-play-pause" class="fa-solid fa-play"></i>
+                <span id="text-play-pause" class="hidden sm:inline">Auto-Play</span>
+            </button>
+
+            <select id="speed-select" title="ความเร็วอัตโนมัติ" class="comic-btn h-10 px-2.5 text-xs sm:text-sm outline-none" style="background: var(--c2); color: #1F1A24;">
+                <option value="5000">5 วิ</option>
+                <option value="8000" selected>8 วิ</option>
+                <option value="12000">12 วิ</option>
+                <option value="18000">18 วิ</option>
+            </select>
+
+            <button id="btn-loop" title="วนซ้ำ (Loop)" class="comic-btn h-10 px-3 text-xs sm:text-sm flex items-center gap-1.5" style="background: var(--c3); color: #1F1A24;">
+                <i class="fa-solid fa-repeat"></i>
+                <span class="hidden sm:inline">Loop</span>
+            </button>
+        </div>
+
+        <!-- Right: Progress Dots -->
+        <div id="slide-dots" class="hidden md:flex items-center gap-1.5"></div>
+    </footer>
+
+    <!-- Slide Overview Modal -->
+    <div id="overview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="comic-card w-full max-w-4xl max-h-[85dvh] flex flex-col overflow-hidden" style="background: var(--bg-main);">
+            <div class="px-5 py-3.5 border-b-[3px] border-[var(--ink)] flex items-center justify-between" style="background: var(--c2); color: #1F1A24;">
+                <div class="font-comic font-extrabold text-base sm:text-lg">
+                    <i class="fa-solid fa-table-cells-large mr-2"></i>สารบัญสไลด์ทั้งหมด (11 สไลด์)
+                </div>
+                <button onclick="toggleOverviewModal(false)" class="comic-btn w-9 h-9 flex items-center justify-center bg-white text-[#1F1A24]">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="overview-grid" class="p-4 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3"></div>
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================
+           WEB AUDIO API — CARTOON SOUND FX (NO EXTERNAL FILES!)
+           ========================================================= */
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            const ctx = getAudioCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+
+            try {
+                if (type === 'pop') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(680, now + 0.09);
+                    gain.gain.setValueAtTime(0.16, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.11);
+                } else if (type === 'boing') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(190, now);
+                    osc.frequency.exponentialRampToValueAtTime(520, now + 0.12);
+                    osc.frequency.exponentialRampToValueAtTime(320, now + 0.25);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.28);
+                } else if (type === 'sparkle') {
+                    [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+                        gain.gain.setValueAtTime(0.12, now + idx * 0.055);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.055 + 0.2);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + idx * 0.055);
+                        osc.stop(now + idx * 0.055 + 0.22);
+                    });
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('icon-sound');
+            const btn = document.getElementById('btn-sound');
+            if (soundEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                btn.style.background = 'var(--c3)';
+                playSound('pop');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark';
+                btn.style.background = 'var(--card-bg)';
+            }
+        }
+
+        /* =========================================================
+           CARTOON CONFETTI & STARBURST CANVAS FX
+           ========================================================= */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiRAF = null;
+
+        function resizeConfetti() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function fireConfetti(count = 65) {
+            const styles = getComputedStyle(document.body);
+            const colors = [
+                styles.getPropertyValue('--c1').trim(),
+                styles.getPropertyValue('--c2').trim(),
+                styles.getPropertyValue('--c3').trim(),
+                styles.getPropertyValue('--c4').trim(),
+                styles.getPropertyValue('--c5').trim()
+            ];
+
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: window.innerWidth * (0.2 + Math.random() * 0.6),
+                    y: window.innerHeight * 0.45,
+                    vx: (Math.random() - 0.5) * 14,
+                    vy: -Math.random() * 14 - 4,
+                    size: Math.random() * 9 + 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 14,
+                    shape: Math.random() > 0.4 ? 'rect' : 'circle',
+                    life: 1
+                });
+            }
+            if (!confettiRAF) animateConfetti();
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.36; // gravity
+                p.rot += p.vRot;
+                p.life -= 0.011;
+
+                cCtx.save();
+                cCtx.globalAlpha = Math.max(p.life, 0);
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                cCtx.strokeStyle = '#1F1A24';
+                cCtx.lineWidth = 2;
+
+                if (p.shape === 'rect') {
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                    cCtx.strokeRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+                } else {
+                    cCtx.beginPath();
+                    cCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    cCtx.fill();
+                    cCtx.stroke();
+                }
+                cCtx.restore();
+            });
+
+            confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confettiCanvas.height + 40);
+            if (confettiPieces.length > 0) {
+                confettiRAF = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiRAF = null;
+            }
+        }
+
+        /* =========================================================
+           INTERACTIVE MASCOT & COMIC POP WORDS
+           ========================================================= */
+        const popWords = ['ว้าว!', 'ปังมาก!', 'สุดยอด!', 'POW!', 'BOOM!', 'เยี่ยมเลย!'];
+
+        function spawnPopWord(text, x, y) {
+            const el = document.createElement('div');
+            el.className = 'comic-pop-word';
+            el.textContent = text;
+            el.style.left = Math.min(Math.max(x - 40, 20), window.innerWidth - 130) + 'px';
+            el.style.top = Math.max(y - 30, 80) + 'px';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 950);
+        }
+
+        function onMascotClick(e) {
+            const bot = document.getElementById('mascot-bot');
+            bot.classList.remove('jump');
+            void bot.offsetWidth;
+            bot.classList.add('jump');
+
+            const word = popWords[Math.floor(Math.random() * popWords.length)];
+            spawnPopWord(word, e.clientX || window.innerWidth - 90, e.clientY || window.innerHeight - 130);
+            fireConfetti(35);
+            playSound('boing');
+        }
+
+        /* =========================================================
+           4 CARTOON THEMES SWITCHER
+           ========================================================= */
+        function setTheme(themeName) {
+            document.body.setAttribute('data-theme', themeName);
+            ['sunny', 'candy', 'matcha', 'midnight'].forEach(t => {
+                const dot = document.getElementById('dot-' + t);
+                if (dot) dot.classList.toggle('active-theme', t === themeName);
+            });
+            playSound('pop');
+
+            // Refresh Chart.js colors immediately
+            if (provinceChartInstance) {
+                provinceChartInstance.destroy();
+                provinceChartInstance = null;
+                if (currentSlide === 2) initProvinceChart();
+            }
+            if (budgetChartInstance) {
+                budgetChartInstance.destroy();
+                budgetChartInstance = null;
+                if (currentSlide === 9) initBudgetChart();
+            }
+        }
+
+        /* =========================================================
+           SLIDE ENGINE & AUTOMATION
+           ========================================================= */
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+
+        let isPlaying = false;
+        let isLooping = true;
+        let slideDuration = 8000;
+        let elapsed = 0;
+        let lastTimestamp = null;
+        let autoPlayRAF = null;
+
+        let provinceChartInstance = null;
+        let budgetChartInstance = null;
+        let currentBudgetMode = 'activity';
+
+        const currentNumEl = document.getElementById('current-slide-num');
+        const totalNumEl = document.getElementById('total-slide-num');
+        const progressBar = document.getElementById('autoplay-progress-bar');
+        const btnPlayPause = document.getElementById('btn-play-pause');
+        const iconPlayPause = document.getElementById('icon-play-pause');
+        const textPlayPause = document.getElementById('text-play-pause');
+        const speedSelect = document.getElementById('speed-select');
+        const btnLoop = document.getElementById('btn-loop');
+        const dotsContainer = document.getElementById('slide-dots');
+        const overviewModal = document.getElementById('overview-modal');
+        const overviewGrid = document.getElementById('overview-grid');
+        const mascotBubble = document.getElementById('mascot-bubble');
+
+        function goToSlide(index) {
+            if (index < 0) index = isLooping ? totalSlides - 1 : 0;
+            if (index >= totalSlides) index = isLooping ? 0 : totalSlides - 1;
+
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            slides[currentSlide].scrollTop = 0;
+
+            currentNumEl.textContent = currentSlide + 1;
+            elapsed = 0;
+            progressBar.style.width = '0%';
+
+            // Update Mascot Speech Bubble
+            if (slides[currentSlide].dataset.mascot) {
+                mascotBubble.textContent = slides[currentSlide].dataset.mascot;
+            }
+
+            updateDots();
+            animateCountersInSlide(slides[currentSlide]);
+
+            if (currentSlide === 2 && !provinceChartInstance) initProvinceChart();
+            if (currentSlide === 9) {
+                if (!budgetChartInstance) initBudgetChart();
+                fireConfetti(40);
+            }
+            if (currentSlide === 10) {
+                fireConfetti(80);
+                playSound('sparkle');
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide === totalSlides - 1 && !isLooping) {
+                stopAutoPlay();
+                return;
+            }
+            playSound('pop');
+            goToSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            playSound('pop');
+            goToSlide(currentSlide - 1);
+        }
+
+        function startPresentationAutoPlay() {
+            playSound('sparkle');
+            fireConfetti(50);
+            goToSlide(1);
+            startAutoPlay();
+        }
+
+        function replayPresentation() {
+            playSound('sparkle');
+            goToSlide(0);
+            startAutoPlay();
+        }
+
+        function animateCountersInSlide(slideEl) {
+            const counters = slideEl.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'), 10);
+                const duration = 850;
+                const startTime = performance.now();
+                function update(now) {
+                    const p = Math.min((now - startTime) / duration, 1);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    counter.textContent = Math.floor(eased * target).toLocaleString('th-TH');
+                    if (p < 1) requestAnimationFrame(update);
+                    else counter.textContent = target.toLocaleString('th-TH');
+                }
+                requestAnimationFrame(update);
+            });
+        }
+
+        function startAutoPlay() {
+            if (isPlaying) return;
+            isPlaying = true;
+            lastTimestamp = performance.now();
+            iconPlayPause.className = 'fa-solid fa-pause';
+            textPlayPause.textContent = 'Pause';
+            autoPlayRAF = requestAnimationFrame(autoPlayLoop);
+        }
+
+        function stopAutoPlay() {
+            isPlaying = false;
+            if (autoPlayRAF) cancelAnimationFrame(autoPlayRAF);
+            iconPlayPause.className = 'fa-solid fa-play';
+            textPlayPause.textContent = 'Auto-Play';
+        }
+
+        function toggleAutoPlay() {
+            playSound('pop');
+            if (isPlaying) stopAutoPlay();
+            else startAutoPlay();
+        }
+
+        function autoPlayLoop(timestamp) {
+            if (!isPlaying) return;
+            const delta = timestamp - lastTimestamp;
+            lastTimestamp = timestamp;
+            elapsed += delta;
+            progressBar.style.width = Math.min((elapsed / slideDuration) * 100, 100) + '%';
+            if (elapsed >= slideDuration) {
+                elapsed = 0;
+                nextSlide();
+            }
+            if (isPlaying) autoPlayRAF = requestAnimationFrame(autoPlayLoop);
+        }
+
+        /* =========================================================
+           SLIDE 2: TOGGLE STRENGTH / IMPROVE CARDS
+           ========================================================= */
+        function toggleCardView(num) {
+            playSound('pop');
+            const s = document.getElementById(`card-${num}-strength`);
+            const im = document.getElementById(`card-${num}-improve`);
+            const btn = document.getElementById(`btn-card-${num}`);
+            const showingImprove = !im.classList.contains('hidden');
+
+            if (showingImprove) {
+                im.classList.add('hidden');
+                s.classList.remove('hidden');
+                btn.innerHTML = 'ดูประเด็นควรพัฒนา <i class="fa-solid fa-arrows-rotate ml-1"></i>';
+                btn.style.background = 'var(--c2)';
+                btn.style.color = '#1F1A24';
+            } else {
+                s.classList.add('hidden');
+                im.classList.remove('hidden');
+                btn.innerHTML = 'กลับดูทุนเดิม <i class="fa-solid fa-arrows-rotate ml-1"></i>';
+                btn.style.background = 'var(--c3)';
+                btn.style.color = '#1F1A24';
+            }
+        }
+
+        /* =========================================================
+           SLIDE 9: INTERACTIVE 5-STATION ROAD MAP
+           ========================================================= */
+        const stationData = {
+            1: {
+                title: 'ระยะที่ 1 : สำรวจและดูงาน (ม.ค. – เม.ย. 70)',
+                detail: 'อบรมออนไลน์เรื่องเกณฑ์การประเมิน (2 ชม.) • ยื่นจริยธรรมการวิจัย • ตรวจเครื่องมือชุดแรก • ลงพื้นที่เก็บข้อมูลครบทั้ง 5 จังหวัด (ทีมวิจัย 5 คน) • ดูงานถอดบทเรียนที่จังหวัดบุรีรัมย์–ศรีสะเกษ (3 วัน 2 คืน)'
+            },
+            2: {
+                title: 'ระยะที่ 2 : ออกแบบระบบและเครื่องมือ AI (เม.ย. – พ.ค. 70)',
+                detail: 'อบรมออนไลน์การแปลผลและเลือกวิธีช่วยเหลือ (2 ชม.) • จัดเวทีร่วมออกแบบกับผู้เกี่ยวข้อง • จัดหาบริการแพลตฟอร์ม AI และเครดิต API สำหรับวิเคราะห์เอกสารอย่างต่อเนื่อง'
+            },
+            3: {
+                title: 'ระยะที่ 3 : ตรวจสอบคุณภาพก่อนใช้จริง (พ.ค. 70)',
+                detail: 'ทดสอบความสอดคล้องของคะแนนผู้ประเมิน • ทดสอบความแม่นยำและเวลาของ AI (30–60 กรณี) • เชิญผู้ทรงคุณวุฒิอิสระ 7 คนร่วมพิจารณาอนุมัติความพร้อมก่อนลงพื้นที่'
+            },
+            4: {
+                title: 'ระยะที่ 4 : ทดลองใช้จริง 2 จังหวัด (มิ.ย. – ก.ค. 70)',
+                detail: 'เก็บข้อมูลฐานเดิมก่อนเริ่ม • อบรมและฝึกปฏิบัติ (16 ชม.) • ติดตามระหว่างทดลอง 8 สัปดาห์ • เก็บผลปลายรอบก่อนสอนรอบสอง • ฝึกจัดทำแผนปี 2571'
+            },
+            5: {
+                title: 'ระยะที่ 5 : สรุปผลและขยายผล (ส.ค. – ก.ย. 70)',
+                detail: 'อบรมทีมวิเคราะห์ผล 2 วัน (8 ชม.) • ปรับรูปแบบฉบับสมบูรณ์ • จัดเวทีคืนข้อมูล 30 คน • จัดทำรายงาน คู่มือ แผนปี 2571 ครบ 5 จังหวัด และส่งบทความวิชาการ'
+            }
+        };
+
+        function selectStation(num) {
+            playSound('pop');
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById('st-' + i);
+                if (el) el.classList.toggle('active-station', i === num);
+            }
+            const d = stationData[num];
+            document.getElementById('station-detail').innerHTML = `
+                <div class="font-comic font-extrabold text-base sm:text-lg mb-2" style="color: var(--c1);">
+                    <i class="fa-solid fa-location-dot mr-1.5"></i>${d.title}
+                </div>
+                <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-main);">${d.detail}</p>
+            `;
+        }
+
+        /* =========================================================
+           CHART 1: PROVINCE GAP (SLIDE 3)
+           ========================================================= */
+        function initProvinceChart() {
+            const styles = getComputedStyle(document.body);
+            const c1 = styles.getPropertyValue('--c1').trim();
+            const c2 = styles.getPropertyValue('--c2').trim();
+            const ink = styles.getPropertyValue('--ink').trim();
+            const textMain = styles.getPropertyValue('--text-main').trim();
+
+            const ctx = document.getElementById('provinceChart').getContext('2d');
+            provinceChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['อุดรธานี', 'หนองคาย', 'เลย', 'บึงกาฬ', 'หนองบัวลำภู'],
+                    datasets: [
+                        {
+                            label: 'ผลงานนวัตกรรม IFTE (49 ผลงาน)',
+                            data: [15, 19, 6, 6, 3],
+                            backgroundColor: c1,
+                            borderColor: ink,
+                            borderWidth: 3,
+                            borderRadius: 10
+                        },
+                        {
+                            label: 'รร.คุณภาพระดับดีเยี่ยม (112 แห่ง)',
+                            data: [60, 22, 16, 8, 6],
+                            backgroundColor: c2,
+                            borderColor: ink,
+                            borderWidth: 3,
+                            borderRadius: 10
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: { color: textMain, font: { family: 'Mali', weight: 'bold', size: 12 } }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: textMain, font: { family: 'Mali', weight: 'bold', size: 12 } },
+                            grid: { display: false }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: textMain, font: { family: 'Fredoka', weight: '600' } },
+                            grid: { color: 'rgba(128,128,128,0.18)' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateProvinceChart(mode) {
+            playSound('pop');
+            if (!provinceChartInstance) initProvinceChart();
+            ['both', 'ifte', 'school'].forEach(m => {
+                const btn = document.getElementById('tab-prov-' + m);
+                btn.style.background = (m === mode) ? 'var(--c2)' : 'var(--card-bg)';
+                btn.style.color = (m === mode) ? '#1F1A24' : 'var(--text-main)';
+            });
+            provinceChartInstance.data.datasets[0].hidden = (mode === 'school');
+            provinceChartInstance.data.datasets[1].hidden = (mode === 'ifte');
+            provinceChartInstance.update();
+        }
+
+        /* =========================================================
+           CHART 2: BUDGET DASHBOARD (SLIDE 10)
+           ========================================================= */
+        const budgetDatasets = {
+            activity: {
+                labels: ['กิจกรรมที่ 1 (สำรวจ/ดูงาน)', 'กิจกรรมที่ 2 (ออกแบบ/AI/ทดลองใช้)', 'กิจกรรมที่ 3 (สรุป/คืนข้อมูล/เผยแพร่)'],
+                values: [64050, 146390, 33060],
+                pcts: ['26.30%', '60.12%', '13.58%']
+            },
+            category: {
+                labels: ['ค่าใช้สอย', 'ค่าตอบแทนวิทยากร', 'ค่าวัสดุ'],
+                values: [212900, 16800, 13800],
+                pcts: ['87.43%', '6.90%', '5.67%']
+            },
+            quarter: {
+                labels: ['ไตรมาส 2', 'ไตรมาส 3', 'ไตรมาส 4'],
+                values: [43650, 128430, 71420],
+                pcts: ['17.93%', '52.74%', '29.33%']
+            }
+        };
+
+        function getThemeColors3() {
+            const styles = getComputedStyle(document.body);
+            return [
+                styles.getPropertyValue('--c1').trim(),
+                styles.getPropertyValue('--c2').trim(),
+                styles.getPropertyValue('--c3').trim()
+            ];
+        }
+
+        function initBudgetChart() {
+            const styles = getComputedStyle(document.body);
+            const ink = styles.getPropertyValue('--ink').trim();
+            const colors = getThemeColors3();
+            const ds = budgetDatasets[currentBudgetMode];
+
+            const ctx = document.getElementById('budgetChart').getContext('2d');
+            budgetChartInstance = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ds.labels,
+                    datasets: [{
+                        data: ds.values,
+                        backgroundColor: colors,
+                        borderColor: ink,
+                        borderWidth: 3,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '56%',
+                    plugins: { legend: { display: false } }
+                }
+            });
+            renderBudgetLegend(currentBudgetMode, colors);
+        }
+
+        function updateBudgetChart(mode) {
+            playSound('pop');
+            currentBudgetMode = mode;
+            if (!budgetChartInstance) initBudgetChart();
+            ['activity', 'category', 'quarter'].forEach(m => {
+                const btn = document.getElementById('tab-bud-' + m);
+                btn.style.background = (m === mode) ? 'var(--c2)' : 'var(--card-bg)';
+                btn.style.color = (m === mode) ? '#1F1A24' : 'var(--text-main)';
+            });
+            const colors = getThemeColors3();
+            const ds = budgetDatasets[mode];
+            budgetChartInstance.data.labels = ds.labels;
+            budgetChartInstance.data.datasets[0].data = ds.values;
+            budgetChartInstance.data.datasets[0].backgroundColor = colors;
+            budgetChartInstance.update();
+            renderBudgetLegend(mode, colors);
+        }
+
+        function renderBudgetLegend(mode, colors) {
+            const ds = budgetDatasets[mode];
+            document.getElementById('budget-legend').innerHTML = ds.labels.map((label, i) => `
+                <div class="flex items-center justify-between p-2.5 rounded-xl border-2 border-[var(--ink)]" style="background: var(--card-alt);">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <span class="w-4 h-4 rounded-full border-2 border-[var(--ink)] shrink-0" style="background:${colors[i]}"></span>
+                        <span class="font-comic font-bold truncate" style="color: var(--text-main);">${label}</span>
+                    </div>
+                    <div class="text-right shrink-0 ml-2">
+                        <div class="font-num font-bold" style="color: var(--text-main);">${ds.values[i].toLocaleString('th-TH')} ฿</div>
+                        <div class="text-[11px] font-bold" style="color: var(--c1);">${ds.pcts[i]}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* =========================================================
+           DOTS, OVERVIEW MODAL & CONTROLS
+           ========================================================= */
+        function buildDotsAndOverview() {
+            totalNumEl.textContent = totalSlides;
+            dotsContainer.innerHTML = '';
+            overviewGrid.innerHTML = '';
+
+            slides.forEach((slide, idx) => {
+                const dot = document.createElement('button');
+                dot.className = 'w-3 h-3 rounded-full border-2 border-[var(--ink)] transition-all';
+                dot.title = `สไลด์ ${idx + 1}: ${slide.dataset.title}`;
+                dot.onclick = () => { playSound('pop'); goToSlide(idx); };
+                dotsContainer.appendChild(dot);
+
+                const card = document.createElement('button');
+                card.className = 'comic-card p-3.5 text-left flex items-start gap-3';
+                card.innerHTML = `
+                    <div class="w-8 h-8 rounded-xl border-2 border-[var(--ink)] font-num font-bold flex items-center justify-center shrink-0" style="background: var(--c2); color: #1F1A24;">${idx + 1}</div>
+                    <div class="text-xs sm:text-sm font-comic font-bold leading-snug" style="color: var(--text-main);">${slide.dataset.title}</div>
+                `;
+                card.onclick = () => {
+                    playSound('pop');
+                    goToSlide(idx);
+                    toggleOverviewModal(false);
+                };
+                overviewGrid.appendChild(card);
+            });
+            updateDots();
+        }
+
+        function updateDots() {
+            const dots = dotsContainer.children;
+            for (let i = 0; i < dots.length; i++) {
+                if (i === currentSlide) {
+                    dots[i].style.width = '24px';
+                    dots[i].style.background = 'var(--c1)';
+                } else {
+                    dots[i].style.width = '12px';
+                    dots[i].style.background = 'var(--card-bg)';
+                }
+            }
+        }
+
+        function toggleOverviewModal(show) {
+            overviewModal.classList.toggle('hidden', !show);
+            overviewModal.classList.toggle('flex', show);
+        }
+
+        document.getElementById('btn-prev').addEventListener('click', prevSlide);
+        document.getElementById('btn-next').addEventListener('click', nextSlide);
+        btnPlayPause.addEventListener('click', toggleAutoPlay);
+
+        speedSelect.addEventListener('change', (e) => {
+            slideDuration = parseInt(e.target.value, 10);
+            elapsed = 0;
+            playSound('pop');
+        });
+
+        btnLoop.addEventListener('click', () => {
+            isLooping = !isLooping;
+            playSound('pop');
+            btnLoop.style.background = isLooping ? 'var(--c3)' : 'var(--card-bg)';
+            btnLoop.style.color = isLooping ? '#1F1A24' : 'var(--text-muted)';
+        });
+
+        document.getElementById('btn-fullscreen').addEventListener('click', () => {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+            else document.exitFullscreen().catch(() => {});
+        });
+
+        document.addEventListener('fullscreenchange', () => {
+            document.getElementById('icon-fullscreen').className = document.fullscreenElement ? 'fa-solid fa-compress' : 'fa-solid fa-expand';
+        });
+
+        // Keyboard Shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight') nextSlide();
+            else if (e.key === 'ArrowLeft') prevSlide();
+            else if (e.code === 'Space') { e.preventDefault(); toggleAutoPlay(); }
+            else if (e.key.toLowerCase() === 'f') document.getElementById('btn-fullscreen').click();
+            else if (e.key.toLowerCase() === 'g') toggleOverviewModal(overviewModal.classList.contains('hidden'));
+            else if (e.key === 'Escape') toggleOverviewModal(false);
+        });
+
+        // Mobile Touch Swipe
+        let touchStartX = 0, touchStartY = 0;
+        const viewport = document.getElementById('slides-viewport');
+        viewport.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            touchStartY = e.changedTouches[0].screenY;
+        }, { passive: true });
+        viewport.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            const dy = e.changedTouches[0].screenY - touchStartY;
+            if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+                if (dx < 0) nextSlide();
+                else prevSlide();
+            }
+        }, { passive: true });
+
+        // Initialize on Window Load
+        window.onload = function () {
+            buildDotsAndOverview();
+            selectStation(1);
+            animateCountersInSlide(slides[0]);
+            setTimeout(() => fireConfetti(55), 350);
+        };
+    </script>
+</body>
+</html>
