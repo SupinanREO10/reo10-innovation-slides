@@ -281,11 +281,20 @@
         /* =========================================================
            SLIDE VIEWPORT & BOUNCY ELASTIC TRANSITIONS
            ========================================================= */
+        /* Reserve independent rows for slide content, mascot and navigation. */
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+        body > header, body > footer {
+            flex-shrink: 0;
+        }
         .slides-viewport {
             position: relative;
             z-index: 10;
             width: 100%;
-            height: calc(100dvh - 130px);
+            flex: 1 1 0;
+            min-height: 0;
             overflow: hidden;
         }
 
@@ -300,14 +309,14 @@
                         visibility 0.45s;
             overflow-y: auto;
             overflow-x: hidden;
-            padding: 1rem 1rem 5.5rem;
+            padding: 1rem 1rem 1.25rem;
             scrollbar-width: thin;
             scrollbar-color: var(--c1) transparent;
         }
 
         @media (min-width: 1024px) {
             .slide {
-                padding: 1.25rem 3rem 5rem;
+                padding: 1.25rem 3rem 1.5rem;
             }
         }
 
@@ -342,25 +351,32 @@
            CARTOON MASCOT & SPEECH BUBBLE
            ========================================================= */
         .mascot-wrapper {
-            position: fixed;
-            bottom: 78px;
-            right: 14px;
-            z-index: 35;
+            position: relative;
+            z-index: 30;
+            flex: 0 0 auto;
             display: flex;
-            align-items: flex-end;
+            width: 100%;
+            min-height: 57px;
+            align-items: center;
+            justify-content: flex-end;
             gap: 10px;
-            pointer-events: none;
+            padding: 7px 20px 7px;
+            background: var(--header-bg);
+            border-top: 1px solid var(--ink);
+            overflow: hidden;
         }
 
         .mascot-bubble {
             pointer-events: auto;
-            max-width: 230px;
+            max-width: min(680px, calc(100% - 58px));
+            min-width: 0;
+            overflow-wrap: anywhere;
             background: var(--card-bg);
             color: var(--text-main);
             border: 3px solid var(--ink);
             border-radius: 18px 18px 4px 18px;
             box-shadow: 4px 4px 0 var(--ink);
-            padding: 8px 12px;
+            padding: 5px 12px;
             font-size: 12px;
             line-height: 1.4;
             font-family: 'Mali', 'Prompt', sans-serif;
@@ -369,17 +385,22 @@
         }
 
         @media (max-width: 640px) {
+            .mascot-wrapper {
+                min-height: 54px;
+                padding: 6px 10px 8px;
+                gap: 7px;
+            }
             .mascot-bubble {
-                max-width: 175px;
+                max-width: calc(100% - 49px);
                 font-size: 11px;
-                padding: 6px 10px;
+                padding: 5px 8px;
             }
         }
 
         .mascot-bot {
             pointer-events: auto;
-            width: 72px;
-            height: 78px;
+            width: 40px;
+            height: 44px;
             cursor: pointer;
             animation: floatBot 2.8s ease-in-out infinite;
             filter: drop-shadow(4px 4px 0 var(--ink));
@@ -389,8 +410,8 @@
 
         @media (max-width: 640px) {
             .mascot-bot {
-                width: 58px;
-                height: 64px;
+                width: 36px;
+                height: 40px;
             }
         }
 
@@ -1048,7 +1069,7 @@
                         <ul class="space-y-2 text-xs sm:text-sm" style="color: var(--text-muted);">
                             <li>• ผู้เชี่ยวชาญตรวจ <strong>IOC ≥ 0.50</strong>, ผู้ประเมิน 2 คนสอดคล้องกัน, ใช้งานจริง <strong>≥ 3.50/5.00</strong></li>
                             <li>• AI ถูกต้อง/อ้างอิง <strong>≥ 90%</strong>, ครบถ้วน <strong>≥ 85%</strong>, ข้อมูลแต่งขึ้นเอง <strong>0 กรณี</strong></li>
-                            <li>• หลักฐานข้อมูลครบขึ้น <strong>≥ 10 จุดร้อยละ</strong> (หรือคงระดับ ≥ 90%)</li>
+                            <li>• ความครบถ้วนของหลักฐานเพิ่มขึ้น <strong>≥ 10 จุดร้อยละ</strong> (หรือคงระดับ ≥ 90%)</li>
                             <li>• รายงานผลการลดงานซ้ำซ้อนตามจริงครบทั้ง <strong>4 ระดับ</strong></li>
                         </ul>
                     </div>
@@ -1216,7 +1237,7 @@
          INTERACTIVE CARTOON MASCOT ("น้อง AI ศธภ.10")
          ========================================================= -->
     <div class="mascot-wrapper">
-        <div id="mascot-bubble" class="mascot-bubble">
+        <div id="mascot-bubble" class="mascot-bubble" aria-live="polite">
             สวัสดีครับ! ผมน้อง AI ศธภ.10 คลิกที่ตัวผมเพื่อปล่อยพลังคอมมิคได้เลยนะ!
         </div>
         <div id="mascot-bot" class="mascot-bot" onclick="onMascotClick(event)" title="คลิกน้อง AI ศธภ.10!">
