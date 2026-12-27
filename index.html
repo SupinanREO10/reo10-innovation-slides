@@ -1344,7 +1344,7 @@
     <script src="audio/lever-01.js?v=20261227-final"></script>
     <script src="audio/lever-02.js?v=20261227-final"></script>
     <script src="audio/lever-03.js?v=20261227-final"></script>
-    <!-- Slide 4: previous incorrect narration intentionally withheld until the revised Gemini file is available. -->
+    <script src="audio/lever-04.js?v=20261227-roles-voice"></script>
     <script src="audio/lever-05.js?v=20261227-final"></script>
     <script src="audio/lever-06.js?v=20261227-final"></script>
     <script src="audio/lever-07.js?v=20261227-final"></script>
@@ -1609,18 +1609,17 @@
         const narrationText = document.getElementById('text-narration');
         const narrationStatus = document.getElementById('narration-status');
         const narrationSource = () => window.REO10_VOICE?.[currentSlide + 1];
-        const narrationPending = () => currentSlide === 3 && !narrationSource();
 
         function updateNarrationButton(message = '') {
             const available = !!narrationSource();
             const playing = narrationEnabled && available && !narrationFailed && !narrationSuspended;
-            const label = !available ? (narrationPending() ? 'รอเสียงใหม่' : 'ยังไม่มีเสียง') : (narrationEnabled && narrationSuspended ? 'บรรยายต่อ' : (playing ? 'ปิดบรรยาย' : 'บรรยาย'));
+            const label = !available ? 'ยังไม่มีเสียง' : (narrationEnabled && narrationSuspended ? 'บรรยายต่อ' : (playing ? 'ปิดบรรยาย' : 'บรรยาย'));
             narrationText.textContent = label;
             narrationIcon.className = 'fa-solid ' + (!available ? 'fa-microphone-slash' : (playing ? 'fa-volume-high' : 'fa-microphone'));
             narrationButton.style.background = available ? (playing ? 'var(--c3)' : 'var(--c4)') : 'var(--card-bg)';
             narrationButton.style.color = available ? (playing ? '#1F1A24' : '#FFF') : 'var(--text-muted)';
             narrationButton.setAttribute('aria-pressed', String(playing));
-            narrationButton.title = message || (!available ? (narrationPending() ? 'เสียงบรรยายหน้า 4 อยู่ระหว่างปรับปรุง — Auto-Play จะใช้เวลา 33 วินาที' : 'หน้านี้ยังไม่มีเสียงบรรยาย Gemini ที่บันทึกแล้ว') : (narrationEnabled && narrationSuspended ? 'เล่นเสียงบรรยายต่อ' : (playing ? 'ปิดเสียงบรรยาย' : 'เปิดเสียงบรรยาย Gemini ของสไลด์นี้')));
+            narrationButton.title = message || (!available ? 'หน้านี้ยังไม่มีเสียงบรรยาย Gemini ที่บันทึกแล้ว' : (narrationEnabled && narrationSuspended ? 'เล่นเสียงบรรยายต่อ' : (playing ? 'ปิดเสียงบรรยาย' : 'เปิดเสียงบรรยาย Gemini ของสไลด์นี้')));
             narrationButton.setAttribute('aria-label', narrationButton.title);
             narrationStatus.textContent = message || label + ' สไลด์ ' + (currentSlide + 1);
             speedSelect.disabled = narrationEnabled;
@@ -1773,7 +1772,7 @@
             if (!narrationEnabled) return;
             const src = narrationSource();
             if (!src) {
-                if (isPlaying && !narrationPending()) stopAutoPlay();
+                if (isPlaying) stopAutoPlay();
                 return;
             }
             narrationAudio.src = src;
@@ -1792,7 +1791,6 @@
         }
 
         narrationButton.addEventListener('click', () => {
-            if (narrationPending()) { updateNarrationButton('เสียงบรรยายหน้า 4 อยู่ระหว่างปรับปรุง'); return; }
             if (narrationEnabled && narrationSuspended && narrationSource() && !narrationFailed) {
                 narrationSuspended = false;
                 if (narrationAudio.ended || !narrationAudio.getAttribute('src')) syncNarration();
@@ -1901,7 +1899,7 @@
 
         function startAutoPlay() {
             if (isPlaying) return;
-            if (narrationEnabled && !narrationSource() && !narrationPending()) {
+            if (narrationEnabled && !narrationSource()) {
                 updateNarrationButton('หน้านี้ยังไม่มีเสียงบรรยาย ปิดโหมดบรรยายเพื่อเล่นอัตโนมัติแบบจับเวลา');
                 return;
             }
@@ -1957,16 +1955,15 @@
             if (!isPlaying) return;
             const delta = timestamp - lastTimestamp;
             lastTimestamp = timestamp;
-            if (narrationEnabled && !narrationPending()) {
+            if (narrationEnabled) {
                 if (!narrationSource() || narrationFailed) { stopAutoPlay(); return; }
                 if (narrationAudio.ended) nextSlide();
                 if (isPlaying) autoPlayRAF = requestAnimationFrame(autoPlayLoop);
                 return;
             }
             elapsed += delta;
-            const activeDuration = narrationEnabled && narrationPending() ? 33000 : slideDuration;
-            progressBar.style.width = Math.min((elapsed / activeDuration) * 100, 100) + '%';
-            if (elapsed >= activeDuration) {
+            progressBar.style.width = Math.min((elapsed / slideDuration) * 100, 100) + '%';
+            if (elapsed >= slideDuration) {
                 elapsed = 0;
                 nextSlide();
             }
