@@ -1182,10 +1182,16 @@
         </div>
     </div>
 
-    <script src="../audio/loop-part-01.js"></script>
-    <script src="../audio/loop-part-02.js"></script>
-    <script src="../audio/loop-part-03.js"></script>
-    <script src="../audio/loop-part-04.js"></script>
+    <script src="../audio/loop-01.js"></script>
+    <script src="../audio/loop-02.js"></script>
+    <script src="../audio/loop-03.js"></script>
+    <script src="../audio/loop-04.js"></script>
+    <script src="../audio/loop-05.js"></script>
+    <script src="../audio/loop-06.js"></script>
+    <script src="../audio/loop-07.js"></script>
+    <script src="../audio/loop-08.js"></script>
+    <script src="../audio/loop-09.js"></script>
+    <script src="../audio/loop-10.js"></script>
     <script>
         /* =========================================================
            1. WEB AUDIO API — SCI-FI / KINETIC UI SOUND FX
@@ -1446,8 +1452,12 @@
         // Gemini narration: one recorded file per slide, no speech API or browser TTS.
         let narrationEnabled = false;
         let narrationFailed = false;
-        const narrationAudio = new Audio();
+        const narrationAudio = document.createElement('audio');
+        narrationAudio.id = 'narration-audio';
+        narrationAudio.hidden = true;
         narrationAudio.preload = 'auto';
+        narrationAudio.volume = 1;
+        document.body.appendChild(narrationAudio);
         let narrationGeneration = 0;
         const narrationButton = document.getElementById('btn-narration');
         const narrationText = document.getElementById('text-narration');
@@ -1482,9 +1492,10 @@
                 return;
             }
             narrationAudio.src = src;
-            narrationAudio.play().catch(() => {
+            narrationAudio.play().catch((error) => {
                 if (id !== narrationGeneration) return;
                 narrationFailed = true;
+                console.warn('Narration playback:', error?.name, error?.message, narrationAudio.error?.code);
                 if (isPlaying) stopAutoPlay();
                 updateNarrationButton('เล่นเสียงไม่ได้ กรุณากดปุ่มบรรยายอีกครั้ง');
             });
