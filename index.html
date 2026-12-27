@@ -654,7 +654,7 @@
                 <div class="pop-item d4 flex flex-wrap items-center justify-center gap-3">
                     <button onclick="startPresentationAutoPlay()" class="comic-btn px-7 py-3.5 text-sm sm:text-base flex items-center gap-2.5" style="background: var(--c1); color: #FFF;">
                         <i class="fa-solid fa-play"></i>
-                        เริ่มการนำเสนออัตโนมัติ (Auto-Play)
+                        เริ่มการนำเสนอพร้อมเสียง (Auto-Play)
                     </button>
                     <button onclick="goToSlide(1); playSound('pop');" class="comic-btn px-6 py-3.5 text-sm sm:text-base flex items-center gap-2" style="background: var(--c2); color: #1F1A24;">
                         เปิดสไลด์ถัดไป
@@ -1289,7 +1289,7 @@
                 <span id="text-play-pause" class="hidden sm:inline">Auto-Play</span>
             </button>
 
-            <button id="btn-narration" type="button" aria-pressed="false" aria-label="เปิดเสียงบรรยาย Gemini" title="เปิดเสียงบรรยาย Gemini (หน้า 1–5)" class="comic-btn h-10 min-w-[40px] px-2 sm:px-3 text-xs sm:text-sm flex items-center justify-center gap-1.5" style="background: var(--c4); color: white;">
+            <button id="btn-narration" type="button" aria-pressed="false" aria-label="เปิดเสียงบรรยาย Gemini" title="เปิดเสียงบรรยาย Gemini (ครบ 11 หน้า)" class="comic-btn h-10 min-w-[40px] px-2 sm:px-3 text-xs sm:text-sm flex items-center justify-center gap-1.5" style="background: var(--c4); color: white;">
                 <i id="icon-narration" class="fa-solid fa-microphone"></i>
                 <span id="text-narration" class="hidden sm:inline">บรรยาย</span>
             </button>
@@ -1332,6 +1332,9 @@
     <script src="audio/lever-03.js"></script>
     <script src="audio/lever-04.js"></script>
     <script src="audio/lever-05.js"></script>
+    <script src="audio/lever-part-01.js"></script>
+    <script src="audio/lever-part-02.js"></script>
+    <script src="audio/lever-part-03.js"></script>
     <script>
         /* =========================================================
            WEB AUDIO API — CARTOON SOUND FX (NO EXTERNAL FILES!)
@@ -1691,7 +1694,8 @@
         function startPresentationAutoPlay() {
             playSound('sparkle');
             fireConfetti(50);
-            goToSlide(1);
+            narrationEnabled = true;
+            goToSlide(0);
             startAutoPlay();
         }
 
