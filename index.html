@@ -824,11 +824,11 @@
         </section>
 
         <!-- SLIDE 4: ใบงานที่ 2 — ตลาดนัดบูรณาการ (ฟันเฟืองเชื่อมคานงัด) -->
-        <section class="slide" data-title="ใบงานที่ 2 : ตลาดนัดบูรณาการ" data-mascot="คานงัดที่ 5 หมุนเชื่อมกับอีก 3 คานงัดเหมือนฟันเฟืองยักษ์ เพื่อช่วย 5 จังหวัดได้อย่างตรงจุด!">
+        <section class="slide" data-title="ใบงานที่ 2 : ตลาดนัดบูรณาการ" data-mascot="พื้นที่นวัตกรรมเชื่อมกับสมัชชาการศึกษา การพัฒนาสมรรถนะ และการเรียนรู้ตลอดชีวิต เพื่อช่วย 5 จังหวัดได้ตรงจุด!">
             <div class="max-w-6xl mx-auto">
                 <div class="pop-item d1 mb-4">
                     <span class="comic-badge px-3 py-1 text-xs inline-block mb-1.5" style="background: var(--c3); color: #1F1A24;">ใบงานที่ 2 : ตลาดนัดบูรณาการ</span>
-                    <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">ฟันเฟืองเชื่อมโยง 4 คานงัดยุทธศาสตร์</h2>
+                    <h2 class="font-comic font-extrabold text-2xl sm:text-3xl">เชื่อมโยง 4 ประเด็นบทบาทใหม่ของ ศธจ.</h2>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center mb-4">
@@ -844,19 +844,19 @@
                         </div>
                     </div>
 
-                    <!-- 3 Integrated Levers -->
+                    <!-- 3 Connected Provincial Education Office Roles -->
                     <div class="pop-item d3 lg:col-span-8 space-y-3">
                         <div class="comic-card p-3.5 flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl border-2 border-[var(--ink)] flex items-center justify-center font-num font-bold text-lg shrink-0" style="background: var(--c1); color: #FFF;">1</div>
-                            <div class="text-sm sm:text-base font-comic font-bold">คานงัดด้านธรรมาภิบาล ระบบข้อมูลสารสนเทศ และการบริหารเชิงพื้นที่แบบบูรณาการ</div>
+                            <div class="text-sm sm:text-base font-comic font-bold">สมัชชาการศึกษา — บูรณาการข้อมูล แผนงาน และภาคีเครือข่ายเชิงพื้นที่</div>
                         </div>
                         <div class="comic-card p-3.5 flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl border-2 border-[var(--ink)] flex items-center justify-center font-num font-bold text-lg shrink-0" style="background: var(--c3); color: #1F1A24;">2</div>
-                            <div class="text-sm sm:text-base font-comic font-bold">คานงัดด้านการพัฒนาสมรรถนะครูและบุคลากรทางการศึกษา</div>
+                            <div class="text-sm sm:text-base font-comic font-bold">Capacity Building — พัฒนาสมรรถนะครูและบุคลากรทางการศึกษา</div>
                         </div>
                         <div class="comic-card p-3.5 flex items-center gap-3">
                             <div class="w-10 h-10 rounded-xl border-2 border-[var(--ink)] flex items-center justify-center font-num font-bold text-lg shrink-0" style="background: var(--c4); color: #FFF;">3</div>
-                            <div class="text-sm sm:text-base font-comic font-bold">คานงัดด้านการส่งเสริมการเรียนรู้ตลอดชีวิตและระบบนิเวศการเรียนรู้</div>
+                            <div class="text-sm sm:text-base font-comic font-bold">Lifelong Learning — ส่งเสริมการเรียนรู้ตลอดชีวิตและระบบนิเวศการเรียนรู้</div>
                         </div>
                     </div>
                 </div>
@@ -1344,7 +1344,7 @@
     <script src="audio/lever-01.js?v=20261227-final"></script>
     <script src="audio/lever-02.js?v=20261227-final"></script>
     <script src="audio/lever-03.js?v=20261227-final"></script>
-    <script src="audio/lever-04.js?v=20261227-final"></script>
+    <!-- Slide 4: previous incorrect narration intentionally withheld until the revised Gemini file is available. -->
     <script src="audio/lever-05.js?v=20261227-final"></script>
     <script src="audio/lever-06.js?v=20261227-final"></script>
     <script src="audio/lever-07.js?v=20261227-final"></script>
@@ -1609,17 +1609,18 @@
         const narrationText = document.getElementById('text-narration');
         const narrationStatus = document.getElementById('narration-status');
         const narrationSource = () => window.REO10_VOICE?.[currentSlide + 1];
+        const narrationPending = () => currentSlide === 3 && !narrationSource();
 
         function updateNarrationButton(message = '') {
             const available = !!narrationSource();
             const playing = narrationEnabled && available && !narrationFailed && !narrationSuspended;
-            const label = !available ? 'ยังไม่มีเสียง' : (narrationEnabled && narrationSuspended ? 'บรรยายต่อ' : (playing ? 'ปิดบรรยาย' : 'บรรยาย'));
+            const label = !available ? (narrationPending() ? 'รอเสียงใหม่' : 'ยังไม่มีเสียง') : (narrationEnabled && narrationSuspended ? 'บรรยายต่อ' : (playing ? 'ปิดบรรยาย' : 'บรรยาย'));
             narrationText.textContent = label;
             narrationIcon.className = 'fa-solid ' + (!available ? 'fa-microphone-slash' : (playing ? 'fa-volume-high' : 'fa-microphone'));
             narrationButton.style.background = available ? (playing ? 'var(--c3)' : 'var(--c4)') : 'var(--card-bg)';
             narrationButton.style.color = available ? (playing ? '#1F1A24' : '#FFF') : 'var(--text-muted)';
             narrationButton.setAttribute('aria-pressed', String(playing));
-            narrationButton.title = message || (!available ? 'หน้านี้ยังไม่มีเสียงบรรยาย Gemini ที่บันทึกแล้ว' : (narrationEnabled && narrationSuspended ? 'เล่นเสียงบรรยายต่อ' : (playing ? 'ปิดเสียงบรรยาย' : 'เปิดเสียงบรรยาย Gemini ของสไลด์นี้')));
+            narrationButton.title = message || (!available ? (narrationPending() ? 'เสียงบรรยายหน้า 4 อยู่ระหว่างปรับปรุง — Auto-Play จะใช้เวลา 33 วินาที' : 'หน้านี้ยังไม่มีเสียงบรรยาย Gemini ที่บันทึกแล้ว') : (narrationEnabled && narrationSuspended ? 'เล่นเสียงบรรยายต่อ' : (playing ? 'ปิดเสียงบรรยาย' : 'เปิดเสียงบรรยาย Gemini ของสไลด์นี้')));
             narrationButton.setAttribute('aria-label', narrationButton.title);
             narrationStatus.textContent = message || label + ' สไลด์ ' + (currentSlide + 1);
             speedSelect.disabled = narrationEnabled;
@@ -1772,7 +1773,7 @@
             if (!narrationEnabled) return;
             const src = narrationSource();
             if (!src) {
-                if (isPlaying) stopAutoPlay();
+                if (isPlaying && !narrationPending()) stopAutoPlay();
                 return;
             }
             narrationAudio.src = src;
@@ -1791,6 +1792,7 @@
         }
 
         narrationButton.addEventListener('click', () => {
+            if (narrationPending()) { updateNarrationButton('เสียงบรรยายหน้า 4 อยู่ระหว่างปรับปรุง'); return; }
             if (narrationEnabled && narrationSuspended && narrationSource() && !narrationFailed) {
                 narrationSuspended = false;
                 if (narrationAudio.ended || !narrationAudio.getAttribute('src')) syncNarration();
@@ -1899,7 +1901,7 @@
 
         function startAutoPlay() {
             if (isPlaying) return;
-            if (narrationEnabled && !narrationSource()) {
+            if (narrationEnabled && !narrationSource() && !narrationPending()) {
                 updateNarrationButton('หน้านี้ยังไม่มีเสียงบรรยาย ปิดโหมดบรรยายเพื่อเล่นอัตโนมัติแบบจับเวลา');
                 return;
             }
@@ -1955,15 +1957,16 @@
             if (!isPlaying) return;
             const delta = timestamp - lastTimestamp;
             lastTimestamp = timestamp;
-            if (narrationEnabled) {
+            if (narrationEnabled && !narrationPending()) {
                 if (!narrationSource() || narrationFailed) { stopAutoPlay(); return; }
                 if (narrationAudio.ended) nextSlide();
                 if (isPlaying) autoPlayRAF = requestAnimationFrame(autoPlayLoop);
                 return;
             }
             elapsed += delta;
-            progressBar.style.width = Math.min((elapsed / slideDuration) * 100, 100) + '%';
-            if (elapsed >= slideDuration) {
+            const activeDuration = narrationEnabled && narrationPending() ? 33000 : slideDuration;
+            progressBar.style.width = Math.min((elapsed / activeDuration) * 100, 100) + '%';
+            if (elapsed >= activeDuration) {
                 elapsed = 0;
                 nextSlide();
             }
