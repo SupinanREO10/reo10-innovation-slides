@@ -34,6 +34,14 @@
     </script>
 
     <style>
+        /* Explicit stop control; shrink only its label on small screens. */
+        .presentation-stop-btn { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; gap:5px; padding:0 11px; border-radius:12px; border:2px solid var(--ink); background:#b91c1c; color:#fff; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+        .presentation-stop-btn:hover { background:#861b2b; }
+        .presentation-stop-btn:focus-visible { outline:3px solid #ffcb42; outline-offset:2px; }
+        @media (max-width:640px) { .presentation-stop-btn { padding:0; width:34px; } .presentation-stop-btn .stop-label { display:none; } }
+        @media (max-width:640px) { body > footer { padding-left:5px; padding-right:5px; gap:4px; } body > footer > div { gap:4px; } body > footer button { flex-shrink:0; } #btn-prev,#btn-next,#btn-play-pause,#btn-narration,#btn-loop { width:34px; min-width:34px; padding:0; justify-content:center; } #speed-select { padding:0 4px; max-width:54px; } }
+        @media (min-width:768px) and (max-width:1000px) { #slide-dots { display:none; } }
+ 
         /* Thai font marks need vertical room inside an ellipsis box. */
         .header-thai-text { min-width: 0; padding: 2px 0; }
         .header-thai-text > div { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.65; padding: 2px 0 1px; }
@@ -1288,10 +1296,12 @@
 
         <!-- Center: Auto-Play / Speed / Loop -->
         <div class="flex items-center gap-2">
-            <button id="btn-play-pause" title="เล่น/หยุดอัตโนมัติ (Spacebar)" class="comic-btn px-4 h-10 text-xs sm:text-sm flex items-center gap-2" style="background: var(--c1); color: #FFF;">
+            <button id="btn-play-pause" title="เล่น/พักการนำเสนอและเสียง (Spacebar)" class="comic-btn px-4 h-10 text-xs sm:text-sm flex items-center gap-2" style="background: var(--c1); color: #FFF;">
                 <i id="icon-play-pause" class="fa-solid fa-play"></i>
                 <span id="text-play-pause" class="hidden sm:inline">Auto-Play</span>
             </button>
+            <button id="btn-stop-presentation" type="button" aria-label="หยุดการนำเสนอ (Stop)" title="หยุดการนำเสนอและเสียงทันที" class="comic-btn h-10 presentation-stop-btn"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="3" width="10" height="10" rx="1.5"/></svg><span class="stop-label">Stop</span></button>
+
 
             <button id="btn-narration" type="button" aria-pressed="false" aria-label="เปิดเสียงบรรยาย Gemini" title="เปิดเสียงบรรยาย Gemini (ครบ 11 หน้า)" class="comic-btn h-10 min-w-[40px] px-2 sm:px-3 text-xs sm:text-sm flex items-center justify-center gap-1.5" style="background: var(--c4); color: white;">
                 <i id="icon-narration" class="fa-solid fa-microphone"></i>
@@ -1584,6 +1594,8 @@
 
         // Gemini narration: one recorded file per slide, no speech API or browser TTS.
         let narrationEnabled = false;
+        // Paused/stopped presentations remain quiet during manual navigation.
+        let narrationSuspended = false;
         let narrationFailed = false;
         const narrationAudio = document.createElement('audio');
         narrationAudio.id = 'narration-audio';
@@ -1600,14 +1612,14 @@
 
         function updateNarrationButton(message = '') {
             const available = !!narrationSource();
-            const playing = narrationEnabled && available && !narrationFailed;
-            const label = !available ? 'ยังไม่มีเสียง' : (playing ? 'ปิดบรรยาย' : 'บรรยาย');
+            const playing = narrationEnabled && available && !narrationFailed && !narrationSuspended;
+            const label = !available ? 'ยังไม่มีเสียง' : (narrationEnabled && narrationSuspended ? 'บรรยายต่อ' : (playing ? 'ปิดบรรยาย' : 'บรรยาย'));
             narrationText.textContent = label;
             narrationIcon.className = 'fa-solid ' + (!available ? 'fa-microphone-slash' : (playing ? 'fa-volume-high' : 'fa-microphone'));
             narrationButton.style.background = available ? (playing ? 'var(--c3)' : 'var(--c4)') : 'var(--card-bg)';
             narrationButton.style.color = available ? (playing ? '#1F1A24' : '#FFF') : 'var(--text-muted)';
-            narrationButton.setAttribute('aria-pressed', String(narrationEnabled));
-            narrationButton.title = message || (!available ? 'หน้านี้ยังไม่มีเสียงบรรยาย Gemini ที่บันทึกแล้ว' : (playing ? 'ปิดเสียงบรรยาย' : 'เปิดเสียงบรรยาย Gemini ของสไลด์นี้'));
+            narrationButton.setAttribute('aria-pressed', String(playing));
+            narrationButton.title = message || (!available ? 'หน้านี้ยังไม่มีเสียงบรรยาย Gemini ที่บันทึกแล้ว' : (narrationEnabled && narrationSuspended ? 'เล่นเสียงบรรยายต่อ' : (playing ? 'ปิดเสียงบรรยาย' : 'เปิดเสียงบรรยาย Gemini ของสไลด์นี้')));
             narrationButton.setAttribute('aria-label', narrationButton.title);
             narrationStatus.textContent = message || label + ' สไลด์ ' + (currentSlide + 1);
             speedSelect.disabled = narrationEnabled;
@@ -1764,6 +1776,11 @@
                 return;
             }
             narrationAudio.src = src;
+            if (!narrationSuspended) playNarration(id);
+        }
+
+        function playNarration(id = narrationGeneration) {
+            if (!narrationEnabled || narrationSuspended || !narrationAudio.getAttribute('src')) return;
             narrationAudio.play().catch((error) => {
                 if (id !== narrationGeneration) return;
                 narrationFailed = true;
@@ -1774,6 +1791,14 @@
         }
 
         narrationButton.addEventListener('click', () => {
+            if (narrationEnabled && narrationSuspended && narrationSource() && !narrationFailed) {
+                narrationSuspended = false;
+                if (narrationAudio.ended || !narrationAudio.getAttribute('src')) syncNarration();
+                else playNarration();
+                updateNarrationButton();
+                return;
+            }
+            narrationSuspended = false;
             if (!narrationSource() && !narrationEnabled) {
                 updateNarrationButton('หน้านี้ยังไม่มีไฟล์เสียงบรรยาย Gemini');
                 return;
@@ -1878,8 +1903,13 @@
                 updateNarrationButton('หน้านี้ยังไม่มีเสียงบรรยาย ปิดโหมดบรรยายเพื่อเล่นอัตโนมัติแบบจับเวลา');
                 return;
             }
-            if (narrationEnabled && (narrationAudio.ended || narrationFailed)) syncNarration();
+            narrationSuspended = false;
             isPlaying = true;
+            if (narrationEnabled) {
+                if (narrationAudio.ended || narrationFailed || !narrationAudio.getAttribute('src')) syncNarration();
+                else if (narrationAudio.paused) playNarration();
+                updateNarrationButton();
+            }
             narrationCueManualOverride = false;
             runNarrationCues();
             lastTimestamp = performance.now();
@@ -1889,10 +1919,30 @@
         }
 
         function stopAutoPlay() {
+            const wasPlaying = isPlaying;
             isPlaying = false;
+            narrationSuspended = true;
+            ++narrationGeneration; // ignore stale play() promises after pause
+            narrationAudio.pause();
             if (autoPlayRAF) cancelAnimationFrame(autoPlayRAF);
+            autoPlayRAF = null;
+            if (narrationEnabled) updateNarrationButton('หยุดชั่วคราว — กดเล่นเพื่อบรรยายต่อ');
             iconPlayPause.className = 'fa-solid fa-play';
+            textPlayPause.textContent = wasPlaying && !narrationAudio.ended ? 'Resume' : 'Auto-Play';
+        }
+
+        // Stop is distinct from Pause: do not advance or speak; next play starts this slide from zero.
+        function stopPresentation() {
+            stopAutoPlay();
+            if (narrationAudio.getAttribute('src')) {
+                try { narrationAudio.currentTime = 0; } catch (_) {}
+            }
+            elapsed = 0;
+            resetNarrationCues();
+            progressBar.style.width = '0%';
             textPlayPause.textContent = 'Auto-Play';
+            
+            updateNarrationButton('หยุดการนำเสนอแล้ว — กด Auto เพื่อเริ่มสไลด์นี้ใหม่');
         }
 
         function toggleAutoPlay() {
@@ -2201,6 +2251,7 @@
         document.getElementById('btn-prev').addEventListener('click', prevSlide);
         document.getElementById('btn-next').addEventListener('click', nextSlide);
         btnPlayPause.addEventListener('click', toggleAutoPlay);
+        document.getElementById('btn-stop-presentation').addEventListener('click', stopPresentation);
 
         speedSelect.addEventListener('change', (e) => {
             slideDuration = parseInt(e.target.value, 10);
