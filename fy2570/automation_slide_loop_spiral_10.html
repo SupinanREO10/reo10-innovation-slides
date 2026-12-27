@@ -420,6 +420,16 @@
             border-color: #FFFFFF;
             box-shadow: 0 0 10px rgba(255,255,255,0.6);
         }
+        .narration-dock-btn { border-radius:999px; flex-shrink:0; cursor:pointer; white-space:nowrap; }
+        .narration-dock-btn[aria-pressed="true"] { box-shadow: 0 0 12px rgba(var(--accent-rgb),0.38); }
+        @media (max-width:420px) {
+            .hud-dock { padding:5px 6px;gap:2px; }
+            .hud-btn { width:29px;height:31px;flex-shrink:0; }
+            .narration-dock-btn { width:33px;padding:0; }
+            #btn-play-pause { padding-left:8px;padding-right:8px; }
+            #speed-select { max-width:53px;padding-left:4px;padding-right:4px; }
+            #play-label,#countdown-sec { display:none; }
+        }
     </style>
 </head>
 <body data-theme="volt" class="select-none">
@@ -536,7 +546,7 @@
                 <div class="stagger s4 flex flex-wrap items-center gap-3">
                     <button onclick="startAutoPresentation()" class="neon-btn px-7 py-3 text-sm sm:text-base flex items-center gap-2.5">
                         <i class="fa-solid fa-play text-xs"></i>
-                        เริ่มโหมดนำเสนออัตโนมัติ
+                        เริ่มนำเสนอพร้อมเสียง
                     </button>
                     <button onclick="goToSlide(1)" class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:bg-white/10 font-display font-medium text-sm sm:text-base transition flex items-center gap-2">
                         สำรวจทีละสไลด์
@@ -1133,6 +1143,12 @@
 
         <div class="w-px h-5 bg-white/15 mx-0.5"></div>
 
+        <button id="btn-narration" type="button" aria-pressed="false" aria-label="เปิดเสียงบรรยาย Gemini" title="เปิดเสียงบรรยาย Gemini (ครบ 10 หน้า)" class="narration-dock-btn h-9 px-2 sm:px-3 text-xs flex items-center justify-center gap-1.5" style="color:var(--accent);border:1px solid var(--accent);background:rgba(var(--accent-rgb),0.13);">
+            <svg id="icon-narration" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>
+            <span id="text-narration" class="hidden sm:inline">บรรยาย</span>
+        </button>
+        <span id="narration-status" class="sr-only" role="status" aria-live="polite"></span>
+
         <select id="speed-select" title="ความเร็วอัตโนมัติ" class="h-8 px-2 rounded-full font-mono text-xs bg-white/10 text-white border border-white/15 outline-none cursor-pointer">
             <option value="6000" class="bg-black">6s</option>
             <option value="10000" selected class="bg-black">10s</option>
@@ -1166,6 +1182,10 @@
         </div>
     </div>
 
+    <script src="../audio/loop-part-01.js"></script>
+    <script src="../audio/loop-part-02.js"></script>
+    <script src="../audio/loop-part-03.js"></script>
+    <script src="../audio/loop-part-04.js"></script>
     <script>
         /* =========================================================
            1. WEB AUDIO API — SCI-FI / KINETIC UI SOUND FX
@@ -1183,7 +1203,7 @@
         }
 
         function playSFX(type) {
-            if (!soundEnabled) return;
+            if (!soundEnabled || (narrationEnabled && !narrationAudio.paused)) return;
             const ctx = getAudio();
             if (!ctx) return;
             const now = ctx.currentTime;
@@ -1423,6 +1443,74 @@
             }
         }
 
+        // Gemini narration: one recorded file per slide, no speech API or browser TTS.
+        let narrationEnabled = false;
+        let narrationFailed = false;
+        const narrationAudio = new Audio();
+        narrationAudio.preload = 'auto';
+        let narrationGeneration = 0;
+        const narrationButton = document.getElementById('btn-narration');
+        const narrationText = document.getElementById('text-narration');
+        const narrationStatus = document.getElementById('narration-status');
+        const narrationSource = () => window.REO10_VOICE?.[currentSlide + 1];
+
+        function updateNarrationButton(message = '') {
+            const available = !!narrationSource();
+            const playing = narrationEnabled && available && !narrationFailed;
+            const label = !available ? 'ยังไม่มีเสียง' : (playing ? 'ปิดบรรยาย' : 'บรรยาย');
+            narrationText.textContent = label;
+            narrationButton.style.background = playing ? 'var(--accent)' : 'rgba(var(--accent-rgb),0.13)';
+            narrationButton.style.color = playing ? '#171717' : 'var(--accent)';
+            narrationButton.setAttribute('aria-pressed', String(narrationEnabled));
+            narrationButton.title = message || (!available ? 'หน้านี้ยังไม่มีเสียงบรรยาย Gemini ที่บันทึกแล้ว' : (playing ? 'ปิดเสียงบรรยาย' : 'เปิดเสียงบรรยาย Gemini ของสไลด์นี้'));
+            narrationButton.setAttribute('aria-label', narrationButton.title);
+            narrationStatus.textContent = message || label + ' สไลด์ ' + (currentSlide + 1);
+            document.getElementById('speed-select').disabled = narrationEnabled;
+        }
+
+        function syncNarration() {
+            const id = ++narrationGeneration;
+            narrationAudio.pause();
+            narrationAudio.removeAttribute('src');
+            narrationAudio.load();
+            narrationFailed = false;
+            updateNarrationButton();
+            if (!narrationEnabled) return;
+            const src = narrationSource();
+            if (!src) {
+                if (isPlaying) stopAutoPlay();
+                return;
+            }
+            narrationAudio.src = src;
+            narrationAudio.play().catch(() => {
+                if (id !== narrationGeneration) return;
+                narrationFailed = true;
+                if (isPlaying) stopAutoPlay();
+                updateNarrationButton('เล่นเสียงไม่ได้ กรุณากดปุ่มบรรยายอีกครั้ง');
+            });
+        }
+
+        narrationButton.addEventListener('click', () => {
+            if (!narrationSource() && !narrationEnabled) {
+                updateNarrationButton('หน้านี้ยังไม่มีไฟล์เสียงบรรยาย Gemini');
+                return;
+            }
+            narrationEnabled = !narrationEnabled || narrationFailed;
+            elapsed = 0;
+            progressBar.style.width = '0%';
+            syncNarration();
+        });
+        narrationAudio.addEventListener('timeupdate', () => {
+            if (narrationEnabled && Number.isFinite(narrationAudio.duration) && narrationAudio.duration > 0) {
+                progressBar.style.width = Math.min(narrationAudio.currentTime / narrationAudio.duration * 100, 100) + '%';
+                if (isPlaying) countdownEl.textContent = '(' + Math.max(0,Math.ceil(narrationAudio.duration-narrationAudio.currentTime)) + 's)';
+            }
+        });
+        narrationAudio.addEventListener('ended', () => {
+            if (narrationEnabled && !isPlaying) updateNarrationButton('เสียงบรรยายจบแล้ว กดปิดและเปิดบรรยายเพื่อเล่นซ้ำ');
+        });
+        updateNarrationButton();
+
         function goToSlide(index, withFX = true) {
             if (index < 0) index = isLooping ? totalSlides - 1 : 0;
             if (index >= totalSlides) index = isLooping ? 0 : totalSlides - 1;
@@ -1435,6 +1523,7 @@
             currentNumEl.textContent = String(currentSlide + 1).padStart(2, '0');
             elapsed = 0;
             progressBar.style.width = '0%';
+            syncNarration();
 
             if (withFX) {
                 triggerWarp();
@@ -1461,7 +1550,8 @@
         }
 
         function startAutoPresentation() {
-            goToSlide(1);
+            narrationEnabled=true;
+            goToSlide(0);
             startAutoPlay();
         }
 
@@ -1474,6 +1564,8 @@
             pauseBadge.classList.add('hidden');
             pauseBadge.classList.remove('inline-flex');
             if (isPlaying) return;
+            if (narrationEnabled && !narrationSource()) { updateNarrationButton('หน้านี้ยังไม่มีเสียงบรรยาย'); return; }
+            if (narrationEnabled && (narrationAudio.ended || narrationFailed)) syncNarration();
             isPlaying = true;
             lastTimestamp = performance.now();
             iconPlayPause.className = 'fa-solid fa-pause text-[10px]';
@@ -1499,6 +1591,12 @@
             if (!isPlaying) return;
             const delta = ts - lastTimestamp;
             lastTimestamp = ts;
+            if (narrationEnabled) {
+                if (!narrationSource() || narrationFailed) { stopAutoPlay(); return; }
+                if (narrationAudio.ended) nextSlide();
+                if (isPlaying) autoPlayRAF = requestAnimationFrame(autoPlayLoop);
+                return;
+            }
             elapsed += delta;
             const pct = Math.min((elapsed / slideDuration) * 100, 100);
             progressBar.style.width = pct + '%';
@@ -1765,7 +1863,7 @@
         });
 
         document.addEventListener('keydown', e => {
-            if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+            if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT' || (e.code === 'Space' && e.target.tagName === 'BUTTON')) return;
             if (e.key === 'ArrowRight') nextSlide();
             else if (e.key === 'ArrowLeft') prevSlide();
             else if (e.code === 'Space') { e.preventDefault(); toggleAutoPlay(); }
