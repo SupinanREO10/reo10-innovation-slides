@@ -34,6 +34,10 @@
     </script>
 
     <style>
+        /* Thai font marks need vertical room inside an ellipsis box. */
+        .header-thai-text { min-width: 0; padding: 2px 0; }
+        .header-thai-text > div { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.65; padding: 2px 0 1px; }
+
         /* =========================================================
            4 VIBRANT CARTOON THEMES (NO BORING BLUE!)
            ========================================================= */
@@ -561,9 +565,9 @@
             <div class="w-9 h-9 rounded-xl border-[2.5px] border-[var(--ink)] shadow-[3px_3px_0_var(--ink)] flex items-center justify-center shrink-0" style="background: var(--c2); color: #1F1A24;">
                 <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
             </div>
-            <div class="truncate">
-                <div class="font-comic font-bold text-xs sm:text-sm truncate" style="color: var(--text-main);">คานงัดที่ 5 : พื้นที่นวัตกรรม</div>
-                <div class="text-[10px] sm:text-xs font-medium truncate" style="color: var(--text-muted);">กลุ่มที่ 5 • สำนักงานศึกษาธิการภาค 10</div>
+            <div class="header-thai-text min-w-0">
+                <div class="font-comic font-bold text-xs sm:text-sm" style="color: var(--text-main);">คานงัดที่ 5 : พื้นที่นวัตกรรม</div>
+                <div class="text-[10px] sm:text-xs font-medium" style="color: var(--text-muted);">กลุ่มที่ 5 • สำนักงานศึกษาธิการภาค 10</div>
             </div>
         </div>
 
