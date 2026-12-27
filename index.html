@@ -1332,9 +1332,12 @@
     <script src="audio/lever-03.js"></script>
     <script src="audio/lever-04.js"></script>
     <script src="audio/lever-05.js"></script>
-    <script src="audio/lever-part-01.js"></script>
-    <script src="audio/lever-part-02.js"></script>
-    <script src="audio/lever-part-03.js"></script>
+    <script src="audio/lever-06.js"></script>
+    <script src="audio/lever-07.js"></script>
+    <script src="audio/lever-08.js"></script>
+    <script src="audio/lever-09.js"></script>
+    <script src="audio/lever-10.js"></script>
+    <script src="audio/lever-11.js"></script>
     <script>
         /* =========================================================
            WEB AUDIO API — CARTOON SOUND FX (NO EXTERNAL FILES!)
@@ -1578,8 +1581,12 @@
         // Gemini narration: one recorded file per slide, no speech API or browser TTS.
         let narrationEnabled = false;
         let narrationFailed = false;
-        const narrationAudio = new Audio();
+        const narrationAudio = document.createElement('audio');
+        narrationAudio.id = 'narration-audio';
+        narrationAudio.hidden = true;
         narrationAudio.preload = 'auto';
+        narrationAudio.volume = 1;
+        document.body.appendChild(narrationAudio);
         let narrationGeneration = 0;
         const narrationButton = document.getElementById('btn-narration');
         const narrationIcon = document.getElementById('icon-narration');
@@ -1616,9 +1623,10 @@
                 return;
             }
             narrationAudio.src = src;
-            narrationAudio.play().catch(() => {
+            narrationAudio.play().catch((error) => {
                 if (id !== narrationGeneration) return;
                 narrationFailed = true;
+                console.warn('Narration playback:', error?.name, error?.message, narrationAudio.error?.code);
                 if (isPlaying) stopAutoPlay();
                 updateNarrationButton('เล่นเสียงไม่ได้ กรุณากดปุ่มบรรยายอีกครั้ง');
             });
