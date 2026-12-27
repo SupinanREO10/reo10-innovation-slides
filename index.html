@@ -1609,7 +1609,144 @@
             speedSelect.disabled = narrationEnabled;
         }
 
+        // REO10 narration-driven controls, v1. Times (seconds) estimated from the recorded Gemini narration and script.
+        // Only Auto-Play + narration executes these cues. Never run on standalone/manual narration.
+        const narrationCues = {
+  "2": [
+    [
+      0.1,
+      "resetLeverCards"
+    ],
+    [
+      40.45,
+      "toggleCardView(1)"
+    ],
+    [
+      44.8,
+      "toggleCardView(2)"
+    ]
+  ],
+  "3": [
+    [
+      0.1,
+      "updateProvinceChart('both')"
+    ],
+    [
+      2.5,
+      "updateProvinceChart('ifte')"
+    ],
+    [
+      8.1,
+      "updateProvinceChart('school')"
+    ],
+    [
+      14.1,
+      "updateProvinceChart('both')"
+    ]
+  ],
+  "9": [
+    [
+      0.1,
+      "selectStation(1)"
+    ],
+    [
+      8.7,
+      "selectStation(2)"
+    ],
+    [
+      11.9,
+      "selectStation(3)"
+    ],
+    [
+      15.3,
+      "selectStation(4)"
+    ],
+    [
+      18.8,
+      "selectStation(5)"
+    ]
+  ],
+  "10": [
+    [
+      0.1,
+      "updateBudgetChart('activity')"
+    ],
+    [
+      10.3,
+      "updateBudgetChart('category')"
+    ],
+    [
+      14.1,
+      "updateBudgetChart('quarter')"
+    ]
+  ]
+};
+        let narrationCueCursor = 0;
+        let narrationCueExecuting = false;
+        let narrationCueManualOverride = false;
+        function resetNarrationCues() {
+            narrationCueCursor = 0;
+            narrationCueManualOverride = false;
+        }
+        function performNarrationCue(action) {
+            const slide = slides[currentSlide];
+            if (!slide) return;
+            if (action === 'resetLeverCards') {
+                for (let n=1; n<=4; n++) {
+                    const im = slide.querySelector('#card-' + n + '-improve');
+                    if (im && !im.classList.contains('hidden')) {
+                        const button = slide.querySelector('#btn-card-' + n);
+                        if (button) button.click();
+                    }
+                }
+                return;
+            }
+            if (action === 'resetFlipCards') {
+                slide.querySelectorAll('.flip-card.flipped').forEach(card => card.classList.remove('flipped'));
+                return;
+            }
+            if (action.startsWith('flip:')) {
+                const card = slide.querySelectorAll('.flip-card')[Number(action.slice(5))];
+                if (card && !card.classList.contains('flipped')) card.click();
+                return;
+            }
+            const control = Array.from(slide.querySelectorAll('[onclick]')).find(el => el.getAttribute('onclick') === action);
+            if (!control) return;
+            const match = action.match(/^toggleCardView\((\d+)\)$/);
+            if (match) {
+                const im = slide.querySelector('#card-' + match[1] + '-improve');
+                if (im && !im.classList.contains('hidden')) return;
+            }
+            control.click();
+        }
+        function runNarrationCues() {
+            if (!isPlaying || !narrationEnabled || narrationFailed || narrationAudio.paused ||
+                narrationAudio.ended || narrationCueManualOverride || narrationCueExecuting ||
+                !Number.isFinite(narrationAudio.duration) || narrationAudio.duration <= 0) return;
+            const cues = narrationCues[currentSlide + 1] || [];
+            narrationCueExecuting = true;
+            try {
+                while (narrationCueCursor < cues.length && narrationAudio.currentTime >= cues[narrationCueCursor][0]) {
+                    const [, action] = cues[narrationCueCursor++];
+                    try { performNarrationCue(action); }
+                    catch (error) { console.warn('Narration cue:', action, error); }
+                }
+            } finally {
+                narrationCueExecuting = false;
+            }
+        }
+        // A real interactive click takes precedence for the current slide. Restarting Auto-Play or changing slides restores cueing.
+        document.addEventListener('click', event => {
+            if (!event.isTrusted || !isPlaying || !narrationEnabled || narrationCueExecuting) return;
+            const target = event.target.closest('[onclick]');
+            if (!target || !slides[currentSlide].contains(target)) return;
+            if (/^(toggleCardView|updateProvinceChart|selectStation|updateBudgetChart|selectSpiral|selectPhase|toggleFlip|flipAllCards|switchBudgetView|selectProvince|selectModelGen|selectSymptom|selectGoNoGo|switchBudget)\(/.test(target.getAttribute('onclick') || '')) {
+                narrationCueManualOverride = true;
+            }
+        }, true);
+
         function syncNarration() {
+            resetNarrationCues();
             const id = ++narrationGeneration;
             narrationAudio.pause();
             narrationAudio.removeAttribute('src');
@@ -1643,6 +1780,7 @@
             syncNarration();
         });
         narrationAudio.addEventListener('timeupdate', () => {
+            runNarrationCues();
             if (narrationEnabled && Number.isFinite(narrationAudio.duration) && narrationAudio.duration > 0) {
                 progressBar.style.width = Math.min(narrationAudio.currentTime / narrationAudio.duration * 100, 100) + '%';
             }
@@ -1738,6 +1876,8 @@
             }
             if (narrationEnabled && (narrationAudio.ended || narrationFailed)) syncNarration();
             isPlaying = true;
+            narrationCueManualOverride = false;
+            runNarrationCues();
             lastTimestamp = performance.now();
             iconPlayPause.className = 'fa-solid fa-pause';
             textPlayPause.textContent = 'Pause';
